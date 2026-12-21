@@ -1,10 +1,63 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Gemelo digital pediátrico</title>
-<meta name="claude:search" content="A trilingual web page (English, Spanish, Chinese) about digital twins in childhood cancer. It shows a diagram of eight information layers and clinical outputs, a table of applications, ethics, and partners and sponsors. Dark look with particles and data networks.">
+<meta name="claude:search" content="A trilingual web page (English, Spanish, Chinese) about digital twins in childhood cancer. It shows a diagram of eight information layers and clinical outputs, a table of applications, the research team, and an interactive world map of partners and sponsors. Dark look with particles and data networks.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  HOW THIS FILE IS ORGANISED  (one single file, three parts)          ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+  1) <style>  ............ the LOOK: colours, fonts, spacing.
+  2) HTML ................ the page, top to bottom. Each part has a banner:
+
+       HEADER ...... menu + language switch (EN / ES / 中文)
+       HERO ........ title and animated child head            id="top"
+       CHALLENGE ... "The challenge": 4 key figures           id="challenge"
+       TWIN ........ diagram 8 layers → twin → outputs        id="twin"
+       APPLICATIONS  table of applications                    id="applications"
+       RESEARCH .... state of research + references           id="research"
+       ETHICS ...... consent, privacy, equity                 id="ethics"
+       TEAM ........ PIs (principal investigators), photos    id="team"
+       PARTNERS .... world map of partners and sponsors       id="partners"
+       CONTACT ..... e-mail                                   id="contact"
+
+  3) <script> at the end, in numbered blocks:
+       1 CONFIG ........ ★ THE PIs, PARTNERS AND SPONSORS GO HERE ★
+       2 TRANSLATIONS .. ★ ALL THE TEXTS OF THE PAGE (EN / ES / 中文) ★
+       3 - 7 ........... code (you normally do not touch it)
+
+  ─────────────────────────────────────────────────────────────────────
+  WHERE DO THE PIs GO?   Block 1a "TEAM" in the script. One { … } per person.
+  WHERE DO PARTNERS GO?  Block 1d "PARTNERS". One { … } per organisation.
+  WHERE IS THE E-MAIL?   Block 1, constant SITE.
+
+  PHOTOS (team members, partners, sponsors, logos)
+    Easy way: open the published page while signed in as the editor. Every
+    photo area shows an "Add photo" button. The picture is saved for
+    everybody who can open the page. This only needs the entry's "key" to
+    exist in block 1 (the photo is linked to the key, so never rename keys).
+    Fixed way: write the image in the "photo" field as a
+    "data:image/jpeg;base64,…" text (the page cannot load images from other
+    websites).
+    Photos uploaded from the page are visible to people who open the page
+    signed in. If the page is opened without signing in, only the fixed
+    "photo" fields are shown.
+
+  HOW TO FIND COORDINATES (lat, lon)
+    Open Google Maps, right-click the city, click the two numbers that appear
+    (e.g. 41.39, 2.17). First = lat, second = lon. South and west are
+    NEGATIVE numbers (São Paulo is -23.55, -46.63).
+-->
 <style>
+/* =====================================================================
+   1. BASE LOOK: layout, header, hero, cards, grids (the page is dark only)
+   ===================================================================== */
+
 /* Layout: hero with particle twin on the right, then calm single-column bands. Dark only, after the reference image. */
+/* ----- COLOURS AND FONTS (change the look here) -----
+   --bg page background   --panel boxes   --line thin borders
+   --fg main text   --mut secondary text   --cyan / --violet accents
+   --d headings font   --b body font   --m small technical font.
+   Block 2 (below, in "EFFECTS") redefines a few of them: the LAST value wins. */
 :root{color-scheme:dark;
 --bg:#07090d;--panel:#0e131b;--line:#202a38;--fg:#e8eef5;--mut:#98a6b8;--cyan:#5fd0ff;--violet:#a78bfa;
 --d:"Space Grotesk",system-ui,sans-serif;--b:Inter,system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace}
@@ -65,6 +118,10 @@ footer{padding-block:36px;color:var(--mut);font-size:.85rem}
 @media(max-width:560px){.g4,.g2,.flow,.layer{grid-template-columns:1fr}section{padding-block:64px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* =====================================================================
+   2. COMPONENTS: language switch, diagram "8 layers → twin → outputs",
+   applications table
+   ===================================================================== */
 .lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .lang button{font:500 .8rem var(--b);background:transparent;color:var(--mut);border:0;padding:6px 12px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--cyan);color:var(--bg)}
@@ -98,6 +155,10 @@ tbody th{font-weight:600}td{color:var(--mut)}tbody tr:hover{background:var(--pan
 .pot.v{background:#22a34a;border-color:#22a34a;color:#03150a}
 @media(max-width:860px){header{position:static}}
 @media(max-width:920px){.map{grid-template-columns:minmax(0,1fr);row-gap:32px}#wires{display:none}}
+/* =====================================================================
+   3. EFFECTS: coloured backgrounds per section, pop-up window, research
+   timeline. These rules override earlier ones with the same name.
+   ===================================================================== */
 :root{--bg:#0a1022;--panel:#111830;--line:#263256;--mut:#a7b4cc}
 html{background:var(--bg)}
 body{background:linear-gradient(180deg,#0a1022 0%,#0d1430 30%,#0a1b33 55%,#151238 78%,#0a1022 100%)}
@@ -141,42 +202,549 @@ figcaption{font:400 .72rem var(--m);color:var(--mut);margin-top:6px}
 
 #swarm,#fx{will-change:transform}
 .in li,.out button,.core,.cell,.slot{backface-visibility:hidden}
+/* =====================================================================
+   PARTNERS MAP + TEAM  (sections #partners and #team)
+   Marker SHAPES also tell the type apart, not only the colour:
+   hospital = filled circle · research = ring · technology = square ·
+   sponsor = diamond (and its line on the map is dashed).
+   ===================================================================== */
+.ehint{font:500 .8rem var(--m);color:var(--cyan);margin:0 0 16px}
+.pmut{color:var(--mut);font-size:.92rem}
+.shape{display:inline-block;flex:none;width:10px;height:10px;background:var(--c)}
+.shape.hospital{border-radius:50%}
+.shape.research{border-radius:50%;background:none;border:2px solid var(--c)}
+.shape.tech{border-radius:2px}
+.shape.sponsor{transform:rotate(45deg);width:9px;height:9px;border-radius:1px}
+.shape.all{border-radius:50%;background:linear-gradient(90deg,#3a9bf0,#d9840e)}
+
+/* filter chips + counters */
+.pbox{display:grid;gap:18px}
+.ptop{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.pfilters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 .84rem var(--b);color:var(--mut);background:rgba(12,19,40,.86);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:border-color .2s,color .2s}
+.chip:hover{color:var(--fg)}
+.chip[aria-pressed=true]{color:var(--fg);border-color:var(--c);background:var(--panel)}
+.chip b{font:500 .72rem var(--m);color:var(--mut)}
+.pstats{font:400 .8rem var(--m);color:var(--mut)}
+
+/* the map: on narrow screens it scrolls sideways inside its own frame */
+.pscroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:radial-gradient(70% 90% at 50% 40%,#12224a,#0a1022 78%)}
+.pstage{position:relative;aspect-ratio:360/142;min-width:640px}
+.pstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ppins{position:absolute;inset:0}
+
+/* markers (buttons) and the hub */
+.pin,.hub{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border:0;background:none}
+.pin{cursor:pointer}
+.pin i,.hub i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--c);box-shadow:0 0 0 2px #0a1022,0 0 14px var(--c);transition:transform .2s}
+.pin.hospital i{border-radius:50%}
+.pin.research i{border-radius:50%;background:#0a1022;border:3px solid var(--c)}
+.pin.tech i{border-radius:3px}
+.pin.sponsor i{border-radius:2px;transform:rotate(45deg)}
+.pin:hover i,.pin.sel i{transform:scale(1.5)}
+.pin.sponsor:hover i,.pin.sponsor.sel i{transform:rotate(45deg) scale(1.5)}
+.pin::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid var(--c);opacity:0;pointer-events:none}
+.pin.sel::after{animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
+.pin.off{opacity:.14;pointer-events:none}
+.hub{pointer-events:none}
+.hub i{--c:#fff;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #0a1022,0 0 18px #fff}
+.hub::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid #fff;animation:ping 3s ease-out infinite}
+.tip{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 .72rem var(--m);color:var(--fg);background:var(--panel);border:1px solid var(--c);border-radius:4px;padding:3px 8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:2}
+.hub .tip{opacity:.8;border-color:#fff;bottom:auto;top:100%}
+.pin:hover .tip,.pin:focus-visible .tip,.pin.sel .tip{opacity:1}
+.pin.er .tip{left:auto;right:-6px;transform:none}
+.pin.el .tip{left:-6px;transform:none}
+.pin:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:50%}
+
+/* list + detail card */
+.pbelow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pitem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:var(--fg);background:rgba(12,19,40,.86);border:1px solid var(--line);border-radius:6px;padding:10px 14px;cursor:pointer;font:500 .9rem var(--b)}
+.pitem:hover{border-color:var(--c)}
+.pitem[aria-current=true]{border-color:var(--c);background:var(--panel)}
+.pitem small{display:block;font:400 .75rem var(--m);color:var(--mut)}
+.pcard{display:grid;gap:12px;align-content:start;border:1px solid var(--line);border-top:3px solid var(--c,var(--cyan));background:rgba(12,19,40,.92);border-radius:10px;padding:18px;min-width:0}
+.pcard h3{font-size:1.4rem}
+.pchip{display:inline-flex;align-items:center;gap:8px;width:fit-content;font:500 .78rem var(--m);color:var(--fg)}
+.pex{font:400 .75rem var(--m);color:var(--mut);border:1px dashed var(--line);border-radius:4px;padding:6px 10px;width:fit-content}
+.pcta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;background:rgba(12,19,40,.86);padding:20px 24px;margin-top:8px}
+.pcta p{color:var(--mut);max-width:560px}
+
+/* photo area (team cards and partner cards) */
+.pphoto{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#0a1022;border:1px solid var(--line)}
+.pphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.pph{display:grid;place-content:center;width:100%;height:100%;font:700 2.4rem var(--d);color:var(--fg);background:linear-gradient(135deg,color-mix(in srgb,var(--c,#5fd0ff) 38%,#0a1022),#0a1022)}
+.pedit{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pedit .btn{padding:6px 12px;font-size:.78rem;background:rgba(10,16,34,.9)}
+
+/* team grid */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.tcard{display:grid;gap:8px;align-content:start;min-width:0}
+.tcard .pphoto{aspect-ratio:4/5}
+.tcard h3{font-size:1.15rem;margin-top:6px}
+.trole{font:500 .8rem var(--m);color:var(--cyan)}
+
+/* message after uploading a photo */
+#ptoast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--cyan);border-radius:6px;padding:10px 16px;font:500 .85rem var(--b)}
+
+@media(max-width:860px){.pbelow{grid-template-columns:minmax(0,1fr)}.pcard{order:-1}}
+@media(prefers-reduced-motion:reduce){.pin.sel::after{animation:none;opacity:.8;transform:scale(2.6)}.hub::after{animation:none;opacity:.5;transform:scale(2.6)}}
+
 </style>
+<!-- ════════ DECORATIVE BACKGROUND ════════
+     Swarm of particles and the progress bar at the top. Drawn by block 6 of the script.
+     Nothing to edit. -->
 <canvas id="swarm" aria-hidden="true"></canvas><div id="bar" aria-hidden="true"></div>
-<header><nav class="w"><a class="brand" href="#top" data-i="0">Paediatric<span>//</span>Twin</a><ul><li data-i="1"><a href="#challenge">The challenge</a></li><li data-i="2"><a href="#twin">The twin</a></li><li data-i="3"><a href="#applications">Applications</a></li><li data-i="4"><a href="#research">Research</a></li><li data-i="5"><a href="#ethics">Ethics</a></li><li data-i="6"><a href="#partners">Partners & sponsors</a></li><li data-i="7"><a href="#contact">Contact</a></li></ul>
+<!-- ════════ HEADER AND MENU ════════
+     Menu with links to every section (href="#id") and the language switch EN / ES / 中文.
+     Texts: block 2 TRANSLATIONS (script, end of file), group "HEADER AND MENU". -->
+<header><nav class="w"><a class="brand" href="#top" data-i="paediatric-twin">Paediatric<span>//</span>Twin</a>
+<ul>
+<li data-i="the-challenge"><a href="#challenge">The challenge</a></li>
+<li data-i="the-twin"><a href="#twin">The twin</a></li>
+<li data-i="applications"><a href="#applications">Applications</a></li>
+<li data-i="research"><a href="#research">Research</a></li>
+<li data-i="ethics"><a href="#ethics">Ethics</a></li>
+<li data-i="team"><a href="#team">Team</a></li>
+<li data-i="partners-sponsors"><a href="#partners">Partners & sponsors</a></li>
+<li data-i="contact"><a href="#contact">Contact</a></li></ul>
 <div class="lang" role="group" aria-label="Language"><button data-l="0" lang="en">EN</button><button data-l="1" lang="es">ES</button><button data-l="2" lang="zh-CN">中文</button></div></nav></header>
 <main>
+<!-- ════════ HERO  ·  id="top" ════════
+     Title, subtitle, two buttons and the child head made of particles (canvas#fx, block 4).
+     Texts: block 2 TRANSLATIONS (script, end of file), group "HERO (top of the page)". -->
 <div class="hero" id="top">
-<canvas id="fx" role="img" aria-label="Child head profile made of particles turning into data streams"></canvas><span class="tag" style="right:4%;top:14%" data-i="136">DATA://IMAGING
+<canvas id="fx" role="img" aria-label="Child head profile made of particles turning into data streams"></canvas><span class="tag" style="right:4%;top:14%" data-i="data-imaging-core-multimodal-state-sync">DATA://IMAGING
 CORE//MULTIMODAL
-STATE: SYNC</span><span class="tag" style="left:52%;bottom:11%" data-i="137">DATA://GENOMICS
+STATE: SYNC</span><span class="tag" style="left:52%;bottom:11%" data-i="data-genomics-core-model-state-trans">DATA://GENOMICS
 CORE//MODEL
 STATE: TRANS</span>
-<div class="w"><div class="copy"><h1 data-i="138">A digital twin for <em>every child</em> with cancer</h1>
-<p class="lead" data-i="139">A virtual model, updated with each patient’s data, to test decisions on a computer before making them in the clinic.</p>
-<div class="actions"><a class="btn p" href="#twin" data-i="140">How it works</a><a class="btn" href="#partners" data-i="141">Partner with us</a></div></div></div></div>
-<section id="challenge"><div class="w"><div class="head"><h2 data-i="142">Childhood cancer is not the same everywhere</h2><p data-i="143">Every tumour and every child responds differently, and treatment can leave lifelong effects.</p></div>
-<div class="grid g4"><div class="cell"><span class=num data-i="8">274,000</span><p data-i="9">children and adolescents aged 0–19 are diagnosed worldwide each year, approximately.</p></div><div class="cell"><span class=num data-i="10">&gt;80%</span><p data-i="11">are cured in high-income countries.</p></div><div class="cell"><span class=num data-i="12">≈20%</span><p data-i="13">is the cure rate in many low- and middle-income countries.</p></div><div class="cell"><span class=num data-i="14">60%</span><p data-i="15">minimum global survival is the WHO goal for 2030.</p></div></div><p class="src"><span data-i="144">Source</span>: <a href="https://www.paho.org/es/temas/cancer-ninez">PAHO/WHO</a></p></div></section>
-<section id="twin"><div class="w"><div class="head"><h2 data-i="145">From eight information layers to clinical predictions</h2><p data-i="146">The patient-specific twin integrates the data and is recalibrated as new information arrives.</p></div>
+<div class="w"><div class="copy"><h1 data-i="a-digital-twin-for-every-child-with-cancer">A digital twin for <em>every child</em> with cancer</h1>
+<p class="lead" data-i="a-virtual-model-updated-with-each-patient-">A virtual model, updated with each patient’s data, to test decisions on a computer before making them in the clinic.</p>
+<div class="actions"><a class="btn p" href="#twin" data-i="how-it-works">How it works</a><a class="btn" href="#partners" data-i="partner-with-us">Partner with us</a></div></div></div></div>
+<!-- ════════ SECTION: THE CHALLENGE  ·  menu "The challenge"  ·  id="challenge" ════════
+     Four headline figures (WHO / PAHO data) with the source link.
+     Texts: block 2 TRANSLATIONS (script, end of file), group "SECTION: THE CHALLENGE". -->
+<section id="challenge"><div class="w"><div class="head"><h2 data-i="childhood-cancer-is-not-the-same-everywher">Childhood cancer is not the same everywhere</h2><p data-i="every-tumour-and-every-child-responds-diff">Every tumour and every child responds differently, and treatment can leave lifelong effects.</p></div>
+<div class="grid g4"><div class="cell"><span class=num data-i="274-000">274,000</span><p data-i="children-and-adolescents-aged-0-19-are-dia">children and adolescents aged 0–19 are diagnosed worldwide each year, approximately.</p></div><div class="cell"><span class=num data-i="gt-80">&gt;80%</span><p data-i="are-cured-in-high-income-countries">are cured in high-income countries.</p></div><div class="cell"><span class=num data-i="20">≈20%</span><p data-i="is-the-cure-rate-in-many-low-and-middle-in">is the cure rate in many low- and middle-income countries.</p></div><div class="cell"><span class=num data-i="60">60%</span><p data-i="minimum-global-survival-is-the-who-goal-fo">minimum global survival is the WHO goal for 2030.</p></div></div><p class="src"><span data-i="source">Source</span>: <a href="https://www.paho.org/es/temas/cancer-ninez">PAHO/WHO</a></p></div></section>
+
+<!-- ════════ SECTION: THE TWIN  ·  menu "The twin"  ·  id="twin" ════════
+     Diagram: 8 information layers → patient-specific twin → 8 clinical outputs. Each output button opens a pop-up (dialog#dlg, block 5).
+     Texts: block 2 TRANSLATIONS (script, end of file), group "SECTION: THE TWIN (diagram and pop-ups)".
+     Pop-up texts and charts: block 5, object D. -->
+<section id="twin"><div class="w"><div class="head"><h2 data-i="from-eight-information-layers-to-clinical-">From eight information layers to clinical predictions</h2><p data-i="the-patient-specific-twin-integrates-the-d">The patient-specific twin integrates the data and is recalibrated as new information arrives.</p></div>
 <div class="map" id="map"><svg id="wires" aria-hidden="true"></svg>
-<div class="in"><h3 data-i="147">8 information layers</h3><ul><li style="--c:#4f8ff7" data-n="0"><b>1</b><div><h4 data-i="16">Clinical information</h4><p data-i="17">Demographics, diagnosis, stage, clinical history, labs…</p></div></li><li style="--c:#2dd4bf" data-n="1"><b>2</b><div><h4 data-i="18">Genomic and transcriptomic characteristics</h4><p data-i="19">Mutations, CNAs, gene expression…</p></div></li><li style="--c:#f59e0b" data-n="2"><b>3</b><div><h4 data-i="20">Alternative RNA splicing and other molecular features</h4><p data-i="21">PSI, ΔPSI, splicing events…</p></div></li><li style="--c:#a78bfa" data-n="3"><b>4</b><div><h4 data-i="22">Tumour microenvironment information</h4><p data-i="23">Immune infiltration, stromal cells…</p></div></li><li style="--c:#38bdf8" data-n="4"><b>5</b><div><h4 data-i="24">Medical imaging and digital pathology</h4><p data-i="25">MRI, CT, PET, histology…</p></div></li><li style="--c:#a3d955" data-n="5"><b>6</b><div><h4 data-i="26">Histopathological characteristics</h4><p data-i="27">Cellularity, necrosis, morphology…</p></div></li><li style="--c:#34d399" data-n="6"><b>7</b><div><h4 data-i="28">Treatment information and treatment response</h4><p data-i="29">Chemotherapy, radiotherapy…</p></div></li><li style="--c:#f472b6" data-n="7"><b>8</b><div><h4 data-i="30">Social and environmental determinants of health</h4><p data-i="31">Socioeconomic, geographic, lifestyle…</p></div></li></ul></div>
-<div class="core" id="core"><h3 data-i="148">Patient-specific digital twin</h3>
+<div class="in"><h3 data-i="8-information-layers">8 information layers</h3>
+<ul>
+<li style="--c:#4f8ff7" data-n="0"><b>1</b><div><h4 data-i="clinical-information">Clinical information</h4><p data-i="demographics-diagnosis-stage-clinical-hist">Demographics, diagnosis, stage, clinical history, labs…</p></div></li>
+<li style="--c:#2dd4bf" data-n="1"><b>2</b><div><h4 data-i="genomic-and-transcriptomic-characteristics">Genomic and transcriptomic characteristics</h4><p data-i="mutations-cnas-gene-expression">Mutations, CNAs, gene expression…</p></div></li>
+<li style="--c:#f59e0b" data-n="2"><b>3</b><div><h4 data-i="alternative-rna-splicing-and-other-molecul">Alternative RNA splicing and other molecular features</h4><p data-i="psi-psi-splicing-events">PSI, ΔPSI, splicing events…</p></div></li>
+<li style="--c:#a78bfa" data-n="3"><b>4</b><div><h4 data-i="tumour-microenvironment-information">Tumour microenvironment information</h4><p data-i="immune-infiltration-stromal-cells">Immune infiltration, stromal cells…</p></div></li>
+<li style="--c:#38bdf8" data-n="4"><b>5</b><div><h4 data-i="medical-imaging-and-digital-pathology">Medical imaging and digital pathology</h4><p data-i="mri-ct-pet-histology">MRI, CT, PET, histology…</p></div></li>
+<li style="--c:#a3d955" data-n="5"><b>6</b><div><h4 data-i="histopathological-characteristics">Histopathological characteristics</h4><p data-i="cellularity-necrosis-morphology">Cellularity, necrosis, morphology…</p></div></li>
+<li style="--c:#34d399" data-n="6"><b>7</b><div><h4 data-i="treatment-information-and-treatment-respon">Treatment information and treatment response</h4><p data-i="chemotherapy-radiotherapy">Chemotherapy, radiotherapy…</p></div></li>
+<li style="--c:#f472b6" data-n="7"><b>8</b><div><h4 data-i="social-and-environmental-determinants-of-h">Social and environmental determinants of health</h4><p data-i="socioeconomic-geographic-lifestyle">Socioeconomic, geographic, lifestyle…</p></div></li></ul></div>
+<div class="core" id="core"><h3 data-i="patient-specific-digital-twin">Patient-specific digital twin</h3>
 <svg viewBox="0 0 220 440" aria-hidden="true"><path class="head-p" transform="translate(38 -8) scale(.37)" d="M200 40C275 40 322 92 319 165Q314 180 320 194Q328 214 346 232Q345 243 318 247Q316 258 322 266Q316 275 312 278Q322 288 316 298Q318 335 278 343Q250 346 232 355Q222 375 230 394Q310 412 336 460L70 460Q88 408 158 388Q168 355 154 328C110 305 74 245 76 175C78 95 125 40 200 40Z"/><g transform="translate(0 178)"><g class="pl" data-n="7" transform="translate(0 189)" style="--c:#f472b6"><path d="M110 4 200 34 110 64 20 34Z"/><path class="m" d="M60 31l18-7 14 8-8 9-18-3zM112 28l22-6 24 11-15 10-20-4z"/></g><g class="pl" data-n="6" transform="translate(0 162)" style="--c:#34d399"><path d="M110 4 200 34 110 64 20 34Z"/><path class="m" d="M55 34h30l8-10 10 20 8-10h54"/></g><g class="pl" data-n="5" transform="translate(0 135)" style="--c:#a3d955"><path d="M110 4 200 34 110 64 20 34Z"/><path class="m" d="M65 34l12-6 11 7-12 6zM100 26l14-4 9 8-13 5zM125 38l13-5 10 7-12 6z"/></g><g class="pl" data-n="4" transform="translate(0 108)" style="--c:#38bdf8"><path d="M110 4 200 34 110 64 20 34Z"/><path class="m" d="M75 34c5-18 65-18 70 0-5 18-65 18-70 0M110 21v26"/></g><g class="pl" data-n="3" transform="translate(0 81)" style="--c:#a78bfa"><path d="M110 4 200 34 110 64 20 34Z"/><path class="m" d="M70 34h.1M92 26h.1M95 42h.1M112 33h.1M132 25h.1M135 43h.1M152 34h.1"/></g><g class="pl" data-n="2" transform="translate(0 54)" style="--c:#f59e0b"><path d="M110 4 200 34 110 64 20 34Z"/><path class="m" d="M55 34q10-10 20 0t20 0t20 0t20 0t20 0t20 0"/></g><g class="pl" data-n="1" transform="translate(0 27)" style="--c:#2dd4bf"><path d="M110 4 200 34 110 64 20 34Z"/><path class="m" d="M62 34l48-16M80 40l48-16M98 46l48-16M80 28l45 15M100 22l45 15"/></g><g class="pl" data-n="0" transform="translate(0 0)" style="--c:#4f8ff7"><path d="M110 4 200 34 110 64 20 34Z"/><path class="m" d="M60 36l22-8 20 9 24-14 30 6"/></g></g></svg>
-<p class="traits" data-i="149">Integrated • Longitudinal • Interpretable</p></div>
-<div class="out"><h3 data-i="150">Clinical outputs (prediction targets)</h3><ul><li><button type="button" data-o="relapse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 6M20 3v5h-5"/></svg><span data-i="32">Relapse (recurrence)</span><i aria-hidden="true">+</i></button></li><li><button type="button" data-o="spread" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M12 12l-3 2M12 12l3 2M8 8c-4 2-5 8-4 12 3 1 5-1 5-4M16 8c4 2 5 8 4 12-3 1-5-1-5-4"/></svg><span data-i="33">Metastasis (spread)</span><i aria-hidden="true">+</i></button></li><li><button type="button" data-o="prog" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-5M10 20v-9M16 20v-7M3 10l6-5 4 3 7-6"/></svg><span data-i="34">Disease progression</span><i aria-hidden="true">+</i></button></li><li><button type="button" data-o="os" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M4 6h5v4h5v5h6"/></svg><span data-i="35">Overall survival (OS)</span><i aria-hidden="true">+</i></button></li><li><button type="button" data-o="efs" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M4 5h3v5h6v3h3v4h4"/></svg><span data-i="36">Event-free survival (EFS)</span><i aria-hidden="true">+</i></button></li><li><button type="button" data-o="resp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20a4 4 0 0 1-5-5l11-11a4 4 0 0 1 5 5zM9 9l6 6"/></svg><span data-i="37">Treatment response</span><i aria-hidden="true">+</i></button></li><li><button type="button" data-o="tox" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18v.5"/></svg><span data-i="38">Treatment toxicity</span><i aria-hidden="true">+</i></button></li><li><button type="button" data-o="seq" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 6 10 8 10 18M17 3c0 6-10 8-10 18"/></svg><span data-i="39">Long-term sequelae</span><i aria-hidden="true">+</i></button></li></ul><p class="hint" data-i="151">Select an outcome to see more</p></div></div>
-<ol class="flow"><li><h3 data-i="40">Collect</h3><p data-i="41">Patient data, with the family’s consent.</p></li><li><h3 data-i="42">Model</h3><p data-i="43">Mathematical models and AI build the virtual replica.</p></li><li><h3 data-i="44">Simulate</h3><p data-i="45">Possible treatments and their risks are compared.</p></li><li><h3 data-i="46">Decide and update</h3><p data-i="47">The medical team decides, and the real response corrects the model.</p></li></ol></div></section>
-<section id="applications"><div class="w"><div class="head"><h2 data-i="152">Applications</h2><p data-i="153">What the digital twin could do, how, where, and with what potential.</p></div>
-<div class="scroll" tabindex="0"><table><thead><tr><th scope="col" data-i="100">Application</th><th scope="col" data-i="101">How?</th><th scope="col" data-i="102">Area of service</th><th scope="col" data-i="103">Potential</th></tr></thead><tbody><tr><th scope="row" data-i="48">Multidimensional diagnosis</th><td data-i="49">Integration of multiple information layers</td><td data-i="50">Hospitals / Diagnostic facilities</td><td><span class="pot v" data-i="51">Very high</span></td></tr><tr><th scope="row" data-i="52">Personalised prognostic stratification</th><td data-i="53">Individualised risk assessment</td><td data-i="54">Hospitals</td><td><span class="pot v" data-i="55">Very high</span></td></tr><tr><th scope="row" data-i="56">Early relapse and metastasis detection</th><td data-i="57">Longitudinal disease pattern identification</td><td data-i="58">Hospitals</td><td><span class="pot v" data-i="59">Very high</span></td></tr><tr><th scope="row" data-i="60">Individualised therapy decision tool</th><td data-i="61">Comparison of treatment outcomes in similar patients</td><td data-i="62">Hospitals</td><td><span class="pot v" data-i="63">Very high</span></td></tr><tr><th scope="row" data-i="64">Treatment toxicity prediction</th><td data-i="65">Individualised adverse event risk assessment</td><td data-i="66">Hospitals</td><td><span class="pot" data-i="67">High</span></td></tr><tr><th scope="row" data-i="68">Longitudinal disease monitoring</th><td data-i="69">Continuous patient-specific disease assessment</td><td data-i="70">Hospitals</td><td><span class="pot v" data-i="71">Very high</span></td></tr><tr><th scope="row" data-i="72">Counterfactual treatment simulation</th><td data-i="73">Exploration of alternative therapeutic scenarios</td><td data-i="74">Hospitals / Research</td><td><span class="pot" data-i="75">High</span></td></tr><tr><th scope="row" data-i="76">Virtual patient simulation</th><td data-i="77">Creation of computational patient models</td><td data-i="78">Research centres</td><td><span class="pot v" data-i="79">Very high</span></td></tr><tr><th scope="row" data-i="80">Virtual case randomisation</th><td data-i="81">Simulation of hypothetical treatment allocation</td><td data-i="82">Research centres</td><td><span class="pot" data-i="83">High</span></td></tr><tr><th scope="row" data-i="84">Biomarker discovery</th><td data-i="85">Identification of molecular signatures</td><td data-i="86">Research / Pharma / Biotech</td><td><span class="pot v" data-i="87">Very high</span></td></tr><tr><th scope="row" data-i="88">Therapeutic target identification</th><td data-i="89">Identification of potential therapeutic vulnerabilities</td><td data-i="90">Research / Pharma / Biotech</td><td><span class="pot v" data-i="91">Very high</span></td></tr><tr><th scope="row" data-i="92">Molecular mechanism discovery</th><td data-i="93">Identification of mechanisms underlying tumour behaviour</td><td data-i="94">Research / Laboratories</td><td><span class="pot v" data-i="95">Very high</span></td></tr><tr><th scope="row" data-i="96">Clinical trial matching</th><td data-i="97">Matching patients with suitable clinical trials</td><td data-i="98">Hospitals / CRO</td><td><span class="pot" data-i="99">High</span></td></tr></tbody></table></div></div></section>
-<section id="research"><div class="w"><div class="head"><h2 data-i="114">Where research stands</h2><p data-i="115">To date, there is no fully completed and validated oncology digital twin for routine clinical use. The available evidence indicates that the vast majority are in the research phase, retrospective validation or pilot trials.</p></div><ol class="stages"><li class="on"><span data-i="104">Research</span></li><li class="on"><span data-i="105">Retrospective validation</span></li><li class="on"><span data-i="106">Pilot trials</span></li><li class="no"><span data-i="107">Routine clinical use: not yet reached</span></li></ol><p class="bridge" data-i="116">However, predictive models for specific questions are being developed ever more rapidly, leading the way to the promised digital twin.</p><div class="grid g3"><article class="cell"><span class="when">12 / 2026</span><h3 data-i="108">Prostate cancer</h3><p data-i="109">Liu et al. published a digital prostate model for diagnosis, staging, prediction of future disease onset, patient-specific treatment efficacy and stratified long-term prognosis.</p><a href="#refs">[1]</a></article><article class="cell"><span class="when">07 / 2026</span><h3 data-i="110">Neuroblastoma: diagnosis and risk</h3><p data-i="111">Zhu et al. published a model for diagnosis and risk stratification that works from pathology images and reports.</p><a href="#refs">[2]</a></article><article class="cell"><span class="when">04 / 2026</span><h3 data-i="112">Neuroblastoma: metastasis</h3><p data-i="113">Ma et al. developed an interpretable model that identifies neuroblastoma metastases from bone marrow cytology.</p><a href="#refs">[3]</a></article></div><div id="refs"><h3 data-i="117">References</h3><ol class="refs" lang="en"><li>Liu F, Li D, Cao W, Wu L, Chen R, Wang Z, et al. A validated digital prostate model for clinical decision support. Nat Biomed Eng. 2026 Dec 1. <a href="https://pubmed.ncbi.nlm.nih.gov/43120043/">doi:10.1038/s41551-026-01839-9</a></li><li>Zhu J, Hu R, Yang S, Sun Q, Zhao Z, Cao J, et al. A unified vision-language model for precision oncology and biomarker prediction in neuroblastoma. Nat Commun. 2026;17:8479. <a href="https://doi.org/10.1038/s41467-026-74865-5">doi:10.1038/s41467-026-74865-5</a></li><li>Ma J, Yao Q, Fu X, Xia Z, Yue Y, Xu D, et al. Interpretative diagnostic model for neuroblastoma metastases using bone marrow cytology. J Transl Med. 2026;24:691. <a href="https://doi.org/10.1186/s12967-026-08069-2">doi:10.1186/s12967-026-08069-2</a></li><li>Editorial: Multiscale cancer modeling, in silico oncology and digital (virtual) twins in the cancer domain. Front Physiol. 2025. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12146175/">doi:10.3389/fphys.2025.1614235</a></li><li>Thiong’o GM, Rutka JT. Digital twin technology: the future of predicting neurological complications of pediatric cancers and their treatment. Front Oncol. 2022;11:781499. <a href="https://doi.org/10.3389/fonc.2021.781499">doi:10.3389/fonc.2021.781499</a></li></ol></div></div></section>
-<section id="ethics"><div class="w"><div class="head"><h2 data-i="154">Trust is part of the design</h2><p data-i="155">Working with children’s data calls for more care, not less.</p></div><div class="grid g3"><div class="cell"><h3 data-i="118">Consent</h3><p data-i="119">From families and, depending on age, the child’s own assent, explained in words they understand.</p></div><div class="cell"><h3 data-i="120">Privacy</h3><p data-i="121">Data protected under the GDPR, with limited and traceable access.</p></div><div class="cell"><h3 data-i="122">Validation and equity</h3><p data-i="123">Models tested against real outcomes and checked so they do not perform worse for some groups.</p></div></div></div></section>
-<section id="partners"><div class="w"><div class="head"><h2 data-i="156">Partners and sponsors</h2><p data-i="157">We are looking for hospitals, research centres, technology companies and organisations willing to fund the project.</p></div><div class="tier"><h3 data-i="124">Partners</h3><div class="grid g3 big" style="background:none;border:0;gap:14px"><div class="slot" data-i="125">Children’s hospital<br>Logo space</div><div class="slot" data-i="126">Research centre<br>Logo space</div><div class="slot" data-i="127">Technology partner<br>Logo space</div></div></div><div class="tier"><h3 data-i="128">Lead sponsors</h3><div class="grid g2 big" style="background:none;border:0;gap:14px"><div class="slot" data-i="129">Platinum sponsor<br>Available</div><div class="slot" data-i="130">Platinum sponsor<br>Available</div></div></div><div class="tier"><h3 data-i="131">Supporters</h3><div class="grid g4" style="background:none;border:0;gap:14px"><div class="slot" data-i="132">Gold</div><div class="slot" data-i="133">Gold</div><div class="slot" data-i="134">Silver</div><div class="slot" data-i="135">Silver</div></div></div></div></section>
-<section id="contact"><div class="w"><div class="head"><h2 data-i="158">Join the project</h2><p data-i="159">Tell us who you are and how you would like to collaborate.</p></div>
-<div class="contact"><span class="mail" id="mail">contact@yourdomain.org</span><button class="btn p" id="copy" data-i="160">Copy email</button></div></div></section>
+<p class="traits" data-i="integrated-longitudinal-interpretable">Integrated • Longitudinal • Interpretable</p></div>
+<div class="out"><h3 data-i="clinical-outputs-prediction-targets">Clinical outputs (prediction targets)</h3>
+<ul>
+<li><button type="button" data-o="relapse" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 1 0 1 6M20 3v5h-5"/></svg><span data-i="relapse-recurrence">Relapse (recurrence)</span><i aria-hidden="true">+</i></button></li>
+<li><button type="button" data-o="spread" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M12 12l-3 2M12 12l3 2M8 8c-4 2-5 8-4 12 3 1 5-1 5-4M16 8c4 2 5 8 4 12-3 1-5-1-5-4"/></svg><span data-i="metastasis-spread">Metastasis (spread)</span><i aria-hidden="true">+</i></button></li>
+<li><button type="button" data-o="prog" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-5M10 20v-9M16 20v-7M3 10l6-5 4 3 7-6"/></svg><span data-i="disease-progression">Disease progression</span><i aria-hidden="true">+</i></button></li>
+<li><button type="button" data-o="os" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M4 6h5v4h5v5h6"/></svg><span data-i="overall-survival-os">Overall survival (OS)</span><i aria-hidden="true">+</i></button></li>
+<li><button type="button" data-o="efs" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M4 5h3v5h6v3h3v4h4"/></svg><span data-i="event-free-survival-efs">Event-free survival (EFS)</span><i aria-hidden="true">+</i></button></li>
+<li><button type="button" data-o="resp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20a4 4 0 0 1-5-5l11-11a4 4 0 0 1 5 5zM9 9l6 6"/></svg><span data-i="treatment-response">Treatment response</span><i aria-hidden="true">+</i></button></li>
+<li><button type="button" data-o="tox" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18v.5"/></svg><span data-i="treatment-toxicity">Treatment toxicity</span><i aria-hidden="true">+</i></button></li>
+<li><button type="button" data-o="seq" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 6 10 8 10 18M17 3c0 6-10 8-10 18"/></svg><span data-i="long-term-sequelae">Long-term sequelae</span><i aria-hidden="true">+</i></button></li></ul><p class="hint" data-i="select-an-outcome-to-see-more">Select an outcome to see more</p></div></div>
+<ol class="flow">
+<li><h3 data-i="collect">Collect</h3><p data-i="patient-data-with-the-family-s-consent">Patient data, with the family’s consent.</p></li>
+<li><h3 data-i="model">Model</h3><p data-i="mathematical-models-and-ai-build-the-virtu">Mathematical models and AI build the virtual replica.</p></li>
+<li><h3 data-i="simulate">Simulate</h3><p data-i="possible-treatments-and-their-risks-are-co">Possible treatments and their risks are compared.</p></li>
+<li><h3 data-i="decide-and-update">Decide and update</h3><p data-i="the-medical-team-decides-and-the-real-resp">The medical team decides, and the real response corrects the model.</p></li></ol></div></section>
+
+<!-- ════════ SECTION: APPLICATIONS  ·  menu "Applications"  ·  id="applications" ════════
+     Table of 13 applications: what, how, where, potential. "pot v" = Very high, "pot" = High.
+     Texts: block 2 TRANSLATIONS (script, end of file), group "SECTION: APPLICATIONS (table)". -->
+<section id="applications"><div class="w"><div class="head"><h2 data-i="applications-2">Applications</h2><p data-i="what-the-digital-twin-could-do-how-where-a">What the digital twin could do, how, where, and with what potential.</p></div>
+<div class="scroll" tabindex="0"><table><thead>
+<tr><th scope="col" data-i="application">Application</th><th scope="col" data-i="how">How?</th><th scope="col" data-i="area-of-service">Area of service</th><th scope="col" data-i="potential">Potential</th></tr></thead><tbody>
+<tr><th scope="row" data-i="multidimensional-diagnosis">Multidimensional diagnosis</th><td data-i="integration-of-multiple-information-layers">Integration of multiple information layers</td><td data-i="hospitals-diagnostic-facilities">Hospitals / Diagnostic facilities</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="personalised-prognostic-stratification">Personalised prognostic stratification</th><td data-i="individualised-risk-assessment">Individualised risk assessment</td><td data-i="hospitals">Hospitals</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="early-relapse-and-metastasis-detection">Early relapse and metastasis detection</th><td data-i="longitudinal-disease-pattern-identificatio">Longitudinal disease pattern identification</td><td data-i="hospitals">Hospitals</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="individualised-therapy-decision-tool">Individualised therapy decision tool</th><td data-i="comparison-of-treatment-outcomes-in-simila">Comparison of treatment outcomes in similar patients</td><td data-i="hospitals">Hospitals</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="treatment-toxicity-prediction">Treatment toxicity prediction</th><td data-i="individualised-adverse-event-risk-assessme">Individualised adverse event risk assessment</td><td data-i="hospitals">Hospitals</td><td><span class="pot" data-i="high">High</span></td></tr>
+<tr><th scope="row" data-i="longitudinal-disease-monitoring">Longitudinal disease monitoring</th><td data-i="continuous-patient-specific-disease-assess">Continuous patient-specific disease assessment</td><td data-i="hospitals">Hospitals</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="counterfactual-treatment-simulation">Counterfactual treatment simulation</th><td data-i="exploration-of-alternative-therapeutic-sce">Exploration of alternative therapeutic scenarios</td><td data-i="hospitals-research">Hospitals / Research</td><td><span class="pot" data-i="high">High</span></td></tr>
+<tr><th scope="row" data-i="virtual-patient-simulation">Virtual patient simulation</th><td data-i="creation-of-computational-patient-models">Creation of computational patient models</td><td data-i="research-centres">Research centres</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="virtual-case-randomisation">Virtual case randomisation</th><td data-i="simulation-of-hypothetical-treatment-alloc">Simulation of hypothetical treatment allocation</td><td data-i="research-centres">Research centres</td><td><span class="pot" data-i="high">High</span></td></tr>
+<tr><th scope="row" data-i="biomarker-discovery">Biomarker discovery</th><td data-i="identification-of-molecular-signatures">Identification of molecular signatures</td><td data-i="research-pharma-biotech">Research / Pharma / Biotech</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="therapeutic-target-identification">Therapeutic target identification</th><td data-i="identification-of-potential-therapeutic-vu">Identification of potential therapeutic vulnerabilities</td><td data-i="research-pharma-biotech">Research / Pharma / Biotech</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="molecular-mechanism-discovery">Molecular mechanism discovery</th><td data-i="identification-of-mechanisms-underlying-tu">Identification of mechanisms underlying tumour behaviour</td><td data-i="research-laboratories">Research / Laboratories</td><td><span class="pot v" data-i="very-high">Very high</span></td></tr>
+<tr><th scope="row" data-i="clinical-trial-matching">Clinical trial matching</th><td data-i="matching-patients-with-suitable-clinical-t">Matching patients with suitable clinical trials</td><td data-i="hospitals-cro">Hospitals / CRO</td><td><span class="pot" data-i="high">High</span></td></tr></tbody></table></div></div></section>
+
+<!-- ════════ SECTION: RESEARCH  ·  menu "Research"  ·  id="research" ════════
+     Current state of research, three recent models [1] [2] [3] and the reference list (ol.refs).
+     Texts: block 2 TRANSLATIONS (script, end of file), group "SECTION: RESEARCH (state of the art and references)".
+     References (authors, DOI): edit them directly in the <ol class="refs"> list below. -->
+<section id="research"><div class="w"><div class="head"><h2 data-i="where-research-stands">Where research stands</h2><p data-i="to-date-there-is-no-fully-completed-and-va">To date, there is no fully completed and validated oncology digital twin for routine clinical use. The available evidence indicates that the vast majority are in the research phase, retrospective validation or pilot trials.</p></div>
+<ol class="stages">
+<li class="on"><span data-i="research-2">Research</span></li>
+<li class="on"><span data-i="retrospective-validation">Retrospective validation</span></li>
+<li class="on"><span data-i="pilot-trials">Pilot trials</span></li>
+<li class="no"><span data-i="routine-clinical-use-not-yet-reached">Routine clinical use: not yet reached</span></li></ol><p class="bridge" data-i="however-predictive-models-for-specific-que">However, predictive models for specific questions are being developed ever more rapidly, leading the way to the promised digital twin.</p><div class="grid g3">
+<article class="cell"><span class="when">12 / 2026</span><h3 data-i="prostate-cancer">Prostate cancer</h3><p data-i="liu-et-al-published-a-digital-prostate-mod">Liu et al. published a digital prostate model for diagnosis, staging, prediction of future disease onset, patient-specific treatment efficacy and stratified long-term prognosis.</p><a href="#refs">[1]</a></article>
+<article class="cell"><span class="when">07 / 2026</span><h3 data-i="neuroblastoma-diagnosis-and-risk">Neuroblastoma: diagnosis and risk</h3><p data-i="zhu-et-al-published-a-model-for-diagnosis-">Zhu et al. published a model for diagnosis and risk stratification that works from pathology images and reports.</p><a href="#refs">[2]</a></article>
+<article class="cell"><span class="when">04 / 2026</span><h3 data-i="neuroblastoma-metastasis">Neuroblastoma: metastasis</h3><p data-i="ma-et-al-developed-an-interpretable-model-">Ma et al. developed an interpretable model that identifies neuroblastoma metastases from bone marrow cytology.</p><a href="#refs">[3]</a></article></div><div id="refs"><h3 data-i="references">References</h3>
+<ol class="refs" lang="en">
+<li>Liu F, Li D, Cao W, Wu L, Chen R, Wang Z, et al. A validated digital prostate model for clinical decision support. Nat Biomed Eng. 2026 Dec 1. <a href="https://pubmed.ncbi.nlm.nih.gov/43120043/">doi:10.1038/s41551-026-01839-9</a></li>
+<li>Zhu J, Hu R, Yang S, Sun Q, Zhao Z, Cao J, et al. A unified vision-language model for precision oncology and biomarker prediction in neuroblastoma. Nat Commun. 2026;17:8479. <a href="https://doi.org/10.1038/s41467-026-74865-5">doi:10.1038/s41467-026-74865-5</a></li>
+<li>Ma J, Yao Q, Fu X, Xia Z, Yue Y, Xu D, et al. Interpretative diagnostic model for neuroblastoma metastases using bone marrow cytology. J Transl Med. 2026;24:691. <a href="https://doi.org/10.1186/s12967-026-08069-2">doi:10.1186/s12967-026-08069-2</a></li>
+<li>Editorial: Multiscale cancer modeling, in silico oncology and digital (virtual) twins in the cancer domain. Front Physiol. 2025. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12146175/">doi:10.3389/fphys.2025.1614235</a></li>
+<li>Thiong’o GM, Rutka JT. Digital twin technology: the future of predicting neurological complications of pediatric cancers and their treatment. Front Oncol. 2022;11:781499. <a href="https://doi.org/10.3389/fonc.2021.781499">doi:10.3389/fonc.2021.781499</a></li></ol></div></div></section>
+
+<!-- ════════ SECTION: ETHICS  ·  menu "Ethics"  ·  id="ethics" ════════
+     Three cards: consent, privacy, validation and equity.
+     Texts: block 2 TRANSLATIONS (script, end of file), group "SECTION: ETHICS". -->
+<section id="ethics"><div class="w"><div class="head"><h2 data-i="trust-is-part-of-the-design">Trust is part of the design</h2><p data-i="working-with-children-s-data-calls-for-mor">Working with children’s data calls for more care, not less.</p></div><div class="grid g3"><div class="cell"><h3 data-i="consent">Consent</h3><p data-i="from-families-and-depending-on-age-the-chi">From families and, depending on age, the child’s own assent, explained in words they understand.</p></div><div class="cell"><h3 data-i="privacy">Privacy</h3><p data-i="data-protected-under-the-gdpr-with-limited">Data protected under the GDPR, with limited and traceable access.</p></div><div class="cell"><h3 data-i="validation-and-equity">Validation and equity</h3><p data-i="models-tested-against-real-outcomes-and-ch">Models tested against real outcomes and checked so they do not perform worse for some groups.</p></div></div></div></section>
+
+<!-- ════════ SECTION: THE TEAM (PIs)  ·  menu "Team"  ·  id="team" ════════
+     The cards are created by block 7 from the list TEAM in block 1a. Nothing to write here.
+     ★ To add or edit the PIs: script, block 1a TEAM. Photos: "Add photo" button (see the guide at the top). -->
+<section id="team"><div class="w"><div class="head"><h2 data-i="the-team">The team</h2><p data-i="the-principal-investigators-and-the-people">The principal investigators and the people who lead the project.</p></div><p class="ehint" hidden></p><div class="team" id="tgrid"></div></div></section>
+
+<!-- ════════ SECTION: PARTNERS AND SPONSORS  ·  menu "Partners & sponsors"  ·  id="partners" ════════
+     Interactive world map. Filters, markers, list and detail card are created by block 7 from the list PARTNERS in block 1d.
+     ★ To add or edit partners and sponsors: script, block 1d PARTNERS (and HUB in 1c). -->
+<section id="partners"><div class="w"><div class="head"><h2 data-i="partners-and-sponsors">Partners and sponsors</h2><p data-i="hospitals-research-centres-technology-comp">Hospitals, research centres, technology companies and organisations that make the project possible. Select a marker to meet them.</p></div><div class="pbox"><div class="ptop"><div class="pfilters" id="pfilters" role="group"></div><p class="pstats" id="pstats"></p></div><p class="ehint" hidden></p><div class="pscroll"><div class="pstage" id="pstage">
+<canvas id="wm" aria-hidden="true"></canvas><div id="ppins"></div></div></div><div class="pbelow">
+<ul class="plist" id="plist"></ul>
+<article class="pcard" id="pcard" aria-live="polite"></article></div><div class="pcta"><p data-i="do-you-want-your-organisation-to-be-on-thi">Do you want your organisation to be on this map?</p><a class="btn p" href="#contact" data-i="get-in-touch">Get in touch</a></div></div></div></section>
+
+<!-- ════════ SECTION: CONTACT  ·  menu "Contact"  ·  id="contact" ════════
+     E-mail and copy button.
+     E-mail address: script, block 1, constant SITE. Texts: block 2 TRANSLATIONS (script, end of file), group "SECTION: CONTACT". -->
+<section id="contact"><div class="w"><div class="head"><h2 data-i="join-the-project">Join the project</h2><p data-i="tell-us-who-you-are-and-how-you-would-like">Tell us who you are and how you would like to collaborate.</p></div>
+<div class="contact"><span class="mail" id="mail">contact@yourdomain.org</span><button class="btn p" id="copy" data-i="copy-email">Copy email</button></div></div></section>
+
 </main>
+<!-- ════════ MESSAGE BOX ════════
+     Small message shown after uploading or removing a photo.
+     Nothing to edit. -->
+<div id="ptoast" role="status" hidden></div>
+<!-- ════════ POP-UP WINDOW ════════
+     Window opened by the "Clinical outputs" buttons. It is filled by block 5.
+     Nothing to edit here; texts and charts are in block 5, object D. -->
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button type="button" id="dx" aria-label="Close">×</button></div><p id="dp"></p><figure><div id="dc"></div><figcaption id="dn"></figcaption></figure><p class="uses" id="du"></p><div class="dnav"><button type="button" class="btn" id="dprev">←</button><button type="button" class="btn" id="dnext">→</button></div></dialog>
-<footer><div class="w" data-i="161">Information about a technology under research. It does not replace medical advice.</div></footer>
+<!-- ════════ FOOTER ════════
+     Medical disclaimer.
+     Texts: block 2 TRANSLATIONS (script, end of file), group "FOOTER". -->
+<footer><div class="w" data-i="information-about-a-technology-under-resea">Information about a technology under research. It does not replace medical advice.</div></footer>
 <script>
-const S=[["Paediatric<span>//</span>Twin", "Gemelo<span>//</span>Pediátrico", "儿科<span>//</span>数字孪生"], ["<a href=\"#challenge\">The challenge</a>", "<a href=\"#challenge\">El reto</a>", "<a href=\"#challenge\">挑战</a>"], ["<a href=\"#twin\">The twin</a>", "<a href=\"#twin\">El gemelo</a>", "<a href=\"#twin\">数字孪生</a>"], ["<a href=\"#applications\">Applications</a>", "<a href=\"#applications\">Aplicaciones</a>", "<a href=\"#applications\">应用</a>"], ["<a href=\"#research\">Research</a>", "<a href=\"#research\">Investigación</a>", "<a href=\"#research\">研究</a>"], ["<a href=\"#ethics\">Ethics</a>", "<a href=\"#ethics\">Ética</a>", "<a href=\"#ethics\">伦理</a>"], ["<a href=\"#partners\">Partners & sponsors</a>", "<a href=\"#partners\">Partners y sponsors</a>", "<a href=\"#partners\">合作伙伴与赞助商</a>"], ["<a href=\"#contact\">Contact</a>", "<a href=\"#contact\">Contacto</a>", "<a href=\"#contact\">联系我们</a>"], ["274,000", "274.000", "27.4万"], ["children and adolescents aged 0–19 are diagnosed worldwide each year, approximately.", "niños y adolescentes de 0 a 19 años diagnosticados cada año en el mundo, aproximadamente.", "全球每年约有这么多0至19岁的儿童和青少年被确诊。"], ["&gt;80%", "&gt;80 %", "&gt;80%"], ["are cured in high-income countries.", "se curan en los países de ingresos altos.", "高收入国家的治愈率。"], ["≈20%", "≈20 %", "≈20%"], ["is the cure rate in many low- and middle-income countries.", "es la tasa de curación en muchos países de ingresos bajos y medianos.", "许多中低收入国家的治愈率。"], ["60%", "60 %", "60%"], ["minimum global survival is the WHO goal for 2030.", "de supervivencia mundial como mínimo es la meta de la OMS para 2030.", "世卫组织设定的2030年全球最低生存率目标。"], ["Clinical information", "Información clínica", "临床信息"], ["Demographics, diagnosis, stage, clinical history, labs…", "Demografía, diagnóstico, estadio, historia clínica, analíticas…", "人口学特征、诊断、分期、病史、实验室检查……"], ["Genomic and transcriptomic characteristics", "Características genómicas y transcriptómicas", "基因组与转录组特征"], ["Mutations, CNAs, gene expression…", "Mutaciones, alteraciones del número de copias, expresión génica…", "突变、拷贝数变异、基因表达……"], ["Alternative RNA splicing and other molecular features", "Splicing alternativo del ARN y otras características moleculares", "RNA可变剪接及其他分子特征"], ["PSI, ΔPSI, splicing events…", "PSI, ΔPSI, eventos de splicing…", "PSI、ΔPSI、剪接事件……"], ["Tumour microenvironment information", "Información del microambiente tumoral", "肿瘤微环境信息"], ["Immune infiltration, stromal cells…", "Infiltración inmune, células estromales…", "免疫浸润、基质细胞……"], ["Medical imaging and digital pathology", "Imagen médica y patología digital", "医学影像与数字病理"], ["MRI, CT, PET, histology…", "RM, TAC, PET, histología…", "MRI、CT、PET、组织学……"], ["Histopathological characteristics", "Características histopatológicas", "组织病理学特征"], ["Cellularity, necrosis, morphology…", "Celularidad, necrosis, morfología…", "细胞密度、坏死、形态学……"], ["Treatment information and treatment response", "Tratamiento y respuesta al tratamiento", "治疗信息与治疗反应"], ["Chemotherapy, radiotherapy…", "Quimioterapia, radioterapia…", "化疗、放疗……"], ["Social and environmental determinants of health", "Determinantes sociales y ambientales de la salud", "健康的社会与环境决定因素"], ["Socioeconomic, geographic, lifestyle…", "Socioeconómicos, geográficos, estilo de vida…", "社会经济、地理、生活方式……"], ["Relapse (recurrence)", "Recaída (recurrencia)", "复发"], ["Metastasis (spread)", "Metástasis (diseminación)", "转移（扩散）"], ["Disease progression", "Progresión de la enfermedad", "疾病进展"], ["Overall survival (OS)", "Supervivencia global (SG)", "总生存期（OS）"], ["Event-free survival (EFS)", "Supervivencia libre de eventos (SLE)", "无事件生存期（EFS）"], ["Treatment response", "Respuesta al tratamiento", "治疗反应"], ["Treatment toxicity", "Toxicidad del tratamiento", "治疗毒性"], ["Long-term sequelae", "Secuelas a largo plazo", "远期后遗症"], ["Collect", "Recoger", "收集"], ["Patient data, with the family’s consent.", "Datos del paciente, con consentimiento de la familia.", "在家庭知情同意下收集患者数据。"], ["Model", "Modelar", "建模"], ["Mathematical models and AI build the virtual replica.", "Modelos matemáticos e IA construyen la réplica virtual.", "利用数学模型和人工智能构建虚拟副本。"], ["Simulate", "Simular", "模拟"], ["Possible treatments and their risks are compared.", "Se comparan posibles tratamientos y sus riesgos.", "比较可能的治疗方案及其风险。"], ["Decide and update", "Decidir y actualizar", "决策与更新"], ["The medical team decides, and the real response corrects the model.", "El equipo médico decide y la respuesta real corrige el modelo.", "由医疗团队作出决定，再根据实际反应修正模型。"], ["Multidimensional diagnosis", "Diagnóstico multidimensional", "多维诊断"], ["Integration of multiple information layers", "Integración de múltiples capas de información", "整合多层信息"], ["Hospitals / Diagnostic facilities", "Hospitales / Centros de diagnóstico", "医院 / 诊断机构"], ["Very high", "Muy alto", "非常高"], ["Personalised prognostic stratification", "Estratificación pronóstica personalizada", "个体化预后分层"], ["Individualised risk assessment", "Evaluación individualizada del riesgo", "个体化风险评估"], ["Hospitals", "Hospitales", "医院"], ["Very high", "Muy alto", "非常高"], ["Early relapse and metastasis detection", "Detección precoz de recaídas y metástasis", "复发与转移的早期发现"], ["Longitudinal disease pattern identification", "Identificación de patrones longitudinales de la enfermedad", "识别疾病的纵向演变模式"], ["Hospitals", "Hospitales", "医院"], ["Very high", "Muy alto", "非常高"], ["Individualised therapy decision tool", "Herramienta de decisión terapéutica individualizada", "个体化治疗决策工具"], ["Comparison of treatment outcomes in similar patients", "Comparación de resultados de tratamiento en pacientes similares", "比较相似患者的治疗结局"], ["Hospitals", "Hospitales", "医院"], ["Very high", "Muy alto", "非常高"], ["Treatment toxicity prediction", "Predicción de la toxicidad del tratamiento", "治疗毒性预测"], ["Individualised adverse event risk assessment", "Evaluación individualizada del riesgo de efectos adversos", "个体化不良事件风险评估"], ["Hospitals", "Hospitales", "医院"], ["High", "Alto", "高"], ["Longitudinal disease monitoring", "Seguimiento longitudinal de la enfermedad", "疾病纵向监测"], ["Continuous patient-specific disease assessment", "Evaluación continua y específica de cada paciente", "针对每位患者的持续病情评估"], ["Hospitals", "Hospitales", "医院"], ["Very high", "Muy alto", "非常高"], ["Counterfactual treatment simulation", "Simulación contrafactual de tratamientos", "反事实治疗模拟"], ["Exploration of alternative therapeutic scenarios", "Exploración de escenarios terapéuticos alternativos", "探索其他治疗情景"], ["Hospitals / Research", "Hospitales / Investigación", "医院 / 科研"], ["High", "Alto", "高"], ["Virtual patient simulation", "Simulación de pacientes virtuales", "虚拟患者模拟"], ["Creation of computational patient models", "Creación de modelos computacionales de pacientes", "构建患者计算模型"], ["Research centres", "Centros de investigación", "研究中心"], ["Very high", "Muy alto", "非常高"], ["Virtual case randomisation", "Aleatorización de casos virtuales", "虚拟病例随机化"], ["Simulation of hypothetical treatment allocation", "Simulación de asignaciones hipotéticas de tratamiento", "模拟假设性的治疗分配"], ["Research centres", "Centros de investigación", "研究中心"], ["High", "Alto", "高"], ["Biomarker discovery", "Descubrimiento de biomarcadores", "生物标志物发现"], ["Identification of molecular signatures", "Identificación de firmas moleculares", "识别分子特征谱"], ["Research / Pharma / Biotech", "Investigación / Farma / Biotecnología", "科研 / 制药 / 生物技术"], ["Very high", "Muy alto", "非常高"], ["Therapeutic target identification", "Identificación de dianas terapéuticas", "治疗靶点识别"], ["Identification of potential therapeutic vulnerabilities", "Identificación de posibles vulnerabilidades terapéuticas", "识别潜在的治疗薄弱点"], ["Research / Pharma / Biotech", "Investigación / Farma / Biotecnología", "科研 / 制药 / 生物技术"], ["Very high", "Muy alto", "非常高"], ["Molecular mechanism discovery", "Descubrimiento de mecanismos moleculares", "分子机制发现"], ["Identification of mechanisms underlying tumour behaviour", "Identificación de los mecanismos que explican el comportamiento del tumor", "揭示肿瘤行为背后的机制"], ["Research / Laboratories", "Investigación / Laboratorios", "科研 / 实验室"], ["Very high", "Muy alto", "非常高"], ["Clinical trial matching", "Asignación a ensayos clínicos", "临床试验匹配"], ["Matching patients with suitable clinical trials", "Emparejar pacientes con ensayos clínicos adecuados", "为患者匹配合适的临床试验"], ["Hospitals / CRO", "Hospitales / CRO", "医院 / CRO"], ["High", "Alto", "高"], ["Application", "Aplicación", "应用"], ["How?", "¿Cómo?", "实现方式"], ["Area of service", "Área de servicio", "服务领域"], ["Potential", "Potencial", "潜力"], ["Research", "Investigación", "研究阶段"], ["Retrospective validation", "Validación retrospectiva", "回顾性验证"], ["Pilot trials", "Ensayos piloto", "试点试验"], ["Routine clinical use: not yet reached", "Uso clínico rutinario: aún no alcanzado", "常规临床应用：尚未实现"], ["Prostate cancer", "Cáncer de próstata", "前列腺癌"], ["Liu et al. published a digital prostate model for diagnosis, staging, prediction of future disease onset, patient-specific treatment efficacy and stratified long-term prognosis.", "Liu et al. publicaron un modelo digital de próstata para el diagnóstico, la estadificación, la predicción de la aparición futura de la enfermedad, la eficacia del tratamiento en cada paciente y el pronóstico estratificado a largo plazo.", "Liu等人发表了一个数字前列腺模型，用于诊断、分期、预测未来发病、评估个体化治疗效果以及进行长期预后分层。"], ["Neuroblastoma: diagnosis and risk", "Neuroblastoma: diagnóstico y riesgo", "神经母细胞瘤：诊断与风险"], ["Zhu et al. published a model for diagnosis and risk stratification that works from pathology images and reports.", "Zhu et al. publicaron un modelo de diagnóstico y estratificación del riesgo a partir de imágenes e informes de anatomía patológica.", "Zhu等人发表了一个基于病理图像与病理报告的诊断和风险分层模型。"], ["Neuroblastoma: metastasis", "Neuroblastoma: metástasis", "神经母细胞瘤：转移"], ["Ma et al. developed an interpretable model that identifies neuroblastoma metastases from bone marrow cytology.", "Ma et al. desarrollaron un modelo interpretable que identifica metástasis de neuroblastoma mediante citología de médula ósea.", "Ma等人开发了一个可解释模型，利用骨髓细胞学识别神经母细胞瘤转移。"], ["Where research stands", "Dónde está la investigación", "研究现状"], ["To date, there is no fully completed and validated oncology digital twin for routine clinical use. The available evidence indicates that the vast majority are in the research phase, retrospective validation or pilot trials.", "Hasta hoy no existe un gemelo digital oncológico completo y validado para el uso clínico rutinario. La evidencia disponible indica que la gran mayoría está en fase de investigación, validación retrospectiva o ensayos piloto.", "迄今为止，尚无任何完整且经过验证、可用于常规临床的肿瘤数字孪生。现有证据表明，绝大多数仍处于研究、回顾性验证或试点试验阶段。"], ["However, predictive models for specific questions are being developed ever more rapidly, leading the way to the promised digital twin.", "Sin embargo, los modelos predictivos para preguntas concretas se desarrollan cada vez más rápido y abren camino al esperado gemelo digital.", "然而，针对具体问题的预测模型正在加速发展，为人们期待的数字孪生铺平道路。"], ["References", "Referencias", "参考文献"], ["Consent", "Consentimiento", "知情同意"], ["From families and, depending on age, the child’s own assent, explained in words they understand.", "De las familias y, según su edad, asentimiento del propio niño, explicado con palabras que entiendan.", "须取得家庭同意，并根据年龄以孩子能理解的语言征得其本人赞同。"], ["Privacy", "Privacidad", "隐私保护"], ["Data protected under the GDPR, with limited and traceable access.", "Datos protegidos conforme al RGPD, con acceso limitado y trazable.", "数据依据《通用数据保护条例》(GDPR)受到保护，访问受限且可追溯。"], ["Validation and equity", "Validación y equidad", "验证与公平"], ["Models tested against real outcomes and checked so they do not perform worse for some groups.", "Modelos contrastados con resultados reales y revisados para que no funcionen peor en ciertos grupos.", "模型须以真实结局加以验证，并确保对任何群体的表现都不逊色。"], ["Partners", "Partners", "合作伙伴"], ["Children’s hospital<br>Logo space", "Hospital pediátrico<br>Espacio para logo", "儿童医院<br>标志位置"], ["Research centre<br>Logo space", "Centro de investigación<br>Espacio para logo", "研究中心<br>标志位置"], ["Technology partner<br>Logo space", "Socio tecnológico<br>Espacio para logo", "技术合作伙伴<br>标志位置"], ["Lead sponsors", "Sponsors principales", "主要赞助商"], ["Platinum sponsor<br>Available", "Sponsor platino<br>Espacio disponible", "白金赞助商<br>虚位以待"], ["Platinum sponsor<br>Available", "Sponsor platino<br>Espacio disponible", "白金赞助商<br>虚位以待"], ["Supporters", "Colaboradores", "支持单位"], ["Gold", "Oro", "金牌"], ["Gold", "Oro", "金牌"], ["Silver", "Plata", "银牌"], ["Silver", "Plata", "银牌"], ["DATA://IMAGING\nCORE//MULTIMODAL\nSTATE: SYNC", "DATA://IMAGEN\nCORE//MULTIMODAL\nESTADO: SYNC", "DATA://影像\nCORE//多模态\n状态: 同步"], ["DATA://GENOMICS\nCORE//MODEL\nSTATE: TRANS", "DATA://GENÓMICA\nCORE//MODELO\nESTADO: TRANS", "DATA://基因组\nCORE//模型\n状态: 传输"], ["A digital twin for <em>every child</em> with cancer", "Un gemelo digital para <em>cada niño</em> con cáncer", "为<em>每一位</em>癌症患儿打造数字孪生"], ["A virtual model, updated with each patient’s data, to test decisions on a computer before making them in the clinic.", "Un modelo virtual que se actualiza con los datos de cada paciente, para ensayar decisiones en el ordenador antes de tomarlas en la clínica.", "一个随每位患者数据不断更新的虚拟模型，让临床决策先在计算机上得到检验。"], ["How it works", "Cómo funciona", "工作原理"], ["Partner with us", "Colabora con el proyecto", "参与合作"], ["Childhood cancer is not the same everywhere", "El cáncer infantil no se vive igual en todas partes", "各地儿童癌症患者的处境并不相同"], ["Every tumour and every child responds differently, and treatment can leave lifelong effects.", "Cada tumor y cada niño responden de forma distinta, y el tratamiento puede dejar secuelas durante toda la vida.", "每个肿瘤、每个孩子的反应都不同，治疗还可能带来伴随终生的影响。"], ["Source", "Fuente", "来源"], ["From eight information layers to clinical predictions", "De ocho capas de información a predicciones clínicas", "从八层信息到临床预测"], ["The patient-specific twin integrates the data and is recalibrated as new information arrives.", "El gemelo específico de cada paciente integra los datos y se recalibra a medida que llega nueva información.", "患者专属的数字孪生整合各类数据，并随新信息的到来不断校准。"], ["8 information layers", "8 capas de información", "8个信息层"], ["Patient-specific digital twin", "Gemelo digital específico del paciente", "患者专属数字孪生"], ["Integrated • Longitudinal • Interpretable", "Integrado • Longitudinal • Interpretable", "整合 • 纵向 • 可解释"], ["Clinical outputs (prediction targets)", "Resultados clínicos (objetivos de predicción)", "临床输出（预测目标）"], ["Select an outcome to see more", "Pulsa un resultado para ver más", "点击任一结果查看详情"], ["Applications", "Aplicaciones", "应用"], ["What the digital twin could do, how, where, and with what potential.", "Qué podría hacer el gemelo digital, cómo, dónde y con qué potencial.", "数字孪生可以做什么、如何实现、用于何处，以及潜力如何。"], ["Trust is part of the design", "La confianza es parte del diseño", "信任是设计的一部分"], ["Working with children’s data calls for more care, not less.", "Trabajar con datos de menores exige más cuidado, no menos.", "处理未成年人的数据，需要加倍谨慎。"], ["Partners and sponsors", "Partners y sponsors", "合作伙伴与赞助商"], ["We are looking for hospitals, research centres, technology companies and organisations willing to fund the project.", "Buscamos hospitales, centros de investigación, empresas tecnológicas y entidades que quieran financiar el proyecto.", "我们诚邀医院、研究机构、科技企业以及愿意资助本项目的组织加入。"], ["Join the project", "Súmate al proyecto", "加入项目"], ["Tell us who you are and how you would like to collaborate.", "Cuéntanos quién eres y cómo te gustaría colaborar.", "请告诉我们您是谁，以及希望如何合作。"], ["Copy email", "Copiar correo", "复制邮箱"], ["Information about a technology under research. It does not replace medical advice.", "Información divulgativa sobre una tecnología en investigación. No sustituye el consejo médico.", "本页内容仅为对在研技术的科普介绍，不能替代医学建议。"]];
+/* =====================================================================
+   0. HOW THE SCRIPT IS ORGANISED
+   1 CONFIG (edit)  2 TRANSLATIONS (edit)  3 LANGUAGE ENGINE + DIAGRAM WIRES
+   4 HERO PARTICLE HEAD  5 OUTCOME POP-UPS  6 SCROLL EFFECTS + SWARM
+   7 PARTNERS MAP + TEAM
+   ================================================================== */
+
+/* =====================================================================
+   1. SITE CONFIGURATION  ←←←  THE PART YOU WILL EDIT MOST OFTEN
+   ---------------------------------------------------------------------
+   Everything in this block is plain data. Change the values, keep the
+   punctuation (quotes, commas, braces) exactly as it is.
+   Texts that must exist in three languages use {en:"…", es:"…", zh:"…"}.
+   ===================================================================== */
+
+/* Contact e-mail shown in the "Join the project" section. */
+const SITE = { email: "contact@yourdomain.org" };
+
+
+/* ---------------------------------------------------------------------
+   1a. TEAM / PRINCIPAL INVESTIGATORS (PIs)
+   Appears in the section "The team" (menu: Team, section id="team").
+   One block per person. Copy a block to add someone, delete a block to
+   remove them. The order here is the order on the page.
+
+     key   : unique id. Lowercase letters, digits and hyphens only.
+             Do NOT change it after uploading a photo: the photo is
+             linked to this key.
+     name  : full name (not translated).
+     role  : job title, in the three languages.
+     org   : institution (not translated).
+     url   : optional link, must start with https:// (web page, ORCID…).
+             Use "" for none.
+     photo : optional fixed photo written in the code. It must be a
+             "data:image/jpeg;base64,…" text, because the page cannot load
+             images from other websites. Normally leave it "" and upload
+             the photo with the page itself (see "PHOTOS" in the notes).
+   --------------------------------------------------------------------- */
+const TEAM = [
+  { key: "pi-1", name: "Name Surname (example)",
+    role: { en: "Principal investigator", es: "Investigador/a principal", zh: "首席研究员" },
+    org: "Institution name", url: "", photo: "" },
+  { key: "pi-2", name: "Name Surname (example)",
+    role: { en: "Principal investigator", es: "Investigador/a principal", zh: "首席研究员" },
+    org: "Institution name", url: "", photo: "" },
+  { key: "pi-3", name: "Name Surname (example)",
+    role: { en: "Clinical lead", es: "Responsable clínico", zh: "临床负责人" },
+    org: "Institution name", url: "", photo: "" }
+];
+
+
+/* ---------------------------------------------------------------------
+   1b. TYPES OF PARTNERS (colour + name of each filter)
+   Colours were checked to stay distinguishable on the dark map, also for
+   colour-blind readers. Each type also has its own marker SHAPE (see the
+   CSS block "PARTNERS MAP") so colour is never the only clue.
+   You normally do not need to touch this.
+   --------------------------------------------------------------------- */
+const PARTNER_TYPES = {
+  hospital: { color: "#3a9bf0", label: { en: "Hospitals",  es: "Hospitales",             zh: "医院" } },
+  research: { color: "#b06ef5", label: { en: "Research",   es: "Investigación",          zh: "科研机构" } },
+  tech:     { color: "#22b585", label: { en: "Technology", es: "Tecnología",             zh: "技术伙伴" } },
+  sponsor:  { color: "#d9840e", label: { en: "Sponsors",   es: "Sponsors",               zh: "赞助商" } }
+};
+
+
+/* ---------------------------------------------------------------------
+   1c. HUB = the centre that coordinates the project.
+   All the animated lines on the map start here.
+   lat / lon are the coordinates in decimal degrees (see "HOW TO FIND
+   COORDINATES" in the notes). EXAMPLE VALUE: Madrid. Replace it.
+   --------------------------------------------------------------------- */
+const HUB = { name: "Project coordination (example)", lat: 40.42, lon: -3.70 };
+
+
+/* ---------------------------------------------------------------------
+   1d. PARTNERS AND SPONSORS  (map section, menu: "Partners & sponsors",
+   section id="partners")
+   One block per organisation. Copy a block to add one, delete a block
+   to remove it. Every entry below is an EXAMPLE: replace the data.
+
+     key    : unique id (letters, digits, hyphens). Do not change it
+              after uploading a photo/logo.
+     type   : "hospital", "research", "tech" or "sponsor".
+     tier   : only for sponsors, optional: "Platinum", "Gold", "Silver"…
+              Use "" for none.
+     name   : organisation name (not translated).
+     city, country : shown on the card.
+     lat, lon : position on the map (decimal degrees; south and west are
+              NEGATIVE numbers).
+     url    : optional link, must start with https://. Use "" for none.
+     photo  : optional fixed image ("data:image/jpeg;base64,…"). Normally
+              "" and you upload the photo/logo from the page itself.
+     blurb  : short description, in the three languages.
+     example: true shows the label "Example entry". Delete the line (or
+              write false) for real entries.
+   --------------------------------------------------------------------- */
+const PARTNERS = [
+  { key: "london",    type: "research", tier: "", name: "Research centre (example)", city: "London", country: "United Kingdom", lat: 51.51, lon: -0.13, url: "", photo: "", example: true,
+    blurb: { en: "Develops the mathematical models behind the twin.", es: "Desarrolla los modelos matemáticos que hay detrás del gemelo.", zh: "负责开发数字孪生背后的数学模型。" } },
+  { key: "boston",    type: "hospital", tier: "", name: "Children’s hospital (example)", city: "Boston", country: "United States", lat: 42.36, lon: -71.06, url: "", photo: "", example: true,
+    blurb: { en: "Clinical partner: provides patient data and validates predictions.", es: "Socio clínico: aporta datos de pacientes y valida las predicciones.", zh: "临床合作伙伴：提供患者数据并验证预测结果。" } },
+  { key: "toronto",   type: "research", tier: "", name: "University lab (example)", city: "Toronto", country: "Canada", lat: 43.65, lon: -79.38, url: "", photo: "", example: true,
+    blurb: { en: "Genomics and molecular biology of paediatric tumours.", es: "Genómica y biología molecular de los tumores pediátricos.", zh: "儿童肿瘤的基因组学与分子生物学研究。" } },
+  { key: "saopaulo",  type: "hospital", tier: "", name: "Children’s hospital (example)", city: "São Paulo", country: "Brazil", lat: -23.55, lon: -46.63, url: "", photo: "", example: true,
+    blurb: { en: "Clinical partner for Latin America.", es: "Socio clínico para América Latina.", zh: "拉丁美洲的临床合作伙伴。" } },
+  { key: "zurich",    type: "sponsor",  tier: "Platinum", name: "Foundation (example)", city: "Zurich", country: "Switzerland", lat: 47.37, lon: 8.54, url: "", photo: "", example: true,
+    blurb: { en: "Lead sponsor of the project.", es: "Sponsor principal del proyecto.", zh: "项目的主要赞助方。" } },
+  { key: "johannesburg", type: "hospital", tier: "", name: "Children’s hospital (example)", city: "Johannesburg", country: "South Africa", lat: -26.20, lon: 28.05, url: "", photo: "", example: true,
+    blurb: { en: "Clinical partner for Africa.", es: "Socio clínico para África.", zh: "非洲的临床合作伙伴。" } },
+  { key: "mumbai",    type: "tech",     tier: "", name: "Technology company (example)", city: "Mumbai", country: "India", lat: 19.08, lon: 72.88, url: "", photo: "", example: true,
+    blurb: { en: "Cloud and data infrastructure.", es: "Infraestructura de datos y computación en la nube.", zh: "云计算与数据基础设施。" } },
+  { key: "singapore", type: "research", tier: "", name: "Research institute (example)", city: "Singapore", country: "Singapore", lat: 1.35, lon: 103.82, url: "", photo: "", example: true,
+    blurb: { en: "Artificial intelligence applied to medical imaging.", es: "Inteligencia artificial aplicada a la imagen médica.", zh: "人工智能在医学影像中的应用。" } },
+  { key: "shanghai",  type: "hospital", tier: "", name: "Children’s hospital (example)", city: "Shanghai", country: "China", lat: 31.23, lon: 121.47, url: "", photo: "", example: true,
+    blurb: { en: "Clinical partner for East Asia.", es: "Socio clínico para Asia oriental.", zh: "东亚地区的临床合作伙伴。" } },
+  { key: "tokyo",     type: "sponsor",  tier: "Gold", name: "Company (example)", city: "Tokyo", country: "Japan", lat: 35.68, lon: 139.69, url: "", photo: "", example: true,
+    blurb: { en: "Sponsor of the research programme.", es: "Sponsor del programa de investigación.", zh: "研究项目的赞助方。" } },
+  { key: "melbourne", type: "tech",     tier: "", name: "Technology company (example)", city: "Melbourne", country: "Australia", lat: -37.81, lon: 144.96, url: "", photo: "", example: true,
+    blurb: { en: "Software for the clinical dashboard.", es: "Software para el panel clínico.", zh: "临床仪表盘软件。" } }
+];
+
+
+/* =====================================================================
+   2. TRANSLATIONS  ←←←  EDIT THE TEXTS OF THE PAGE HERE
+   ---------------------------------------------------------------------
+   Every visible text lives in this list as   "key": ["English", "Español", "中文"].
+   Search for the English sentence (Ctrl+F) and change the three versions.
+   The text written inside the HTML below is only a fallback: when the page
+   loads, THIS list replaces it. Keep the quotes and the commas.
+   Texts of the pop-ups of the diagram are in block 5 (object D); texts of the
+   map buttons are in block 7 (object U); team and partners are in block 1.
+   ===================================================================== */
+const S = {
+
+  /* ---- HEADER AND MENU ---- */
+  "paediatric-twin": ["Paediatric<span>//</span>Twin", "Gemelo<span>//</span>Pediátrico", "儿科<span>//</span>数字孪生"],
+  "the-challenge": ["<a href=\"#challenge\">The challenge</a>", "<a href=\"#challenge\">El reto</a>", "<a href=\"#challenge\">挑战</a>"],
+  "the-twin": ["<a href=\"#twin\">The twin</a>", "<a href=\"#twin\">El gemelo</a>", "<a href=\"#twin\">数字孪生</a>"],
+  "applications": ["<a href=\"#applications\">Applications</a>", "<a href=\"#applications\">Aplicaciones</a>", "<a href=\"#applications\">应用</a>"],
+  "research": ["<a href=\"#research\">Research</a>", "<a href=\"#research\">Investigación</a>", "<a href=\"#research\">研究</a>"],
+  "ethics": ["<a href=\"#ethics\">Ethics</a>", "<a href=\"#ethics\">Ética</a>", "<a href=\"#ethics\">伦理</a>"],
+  "team": ["<a href=\"#team\">Team</a>", "<a href=\"#team\">Equipo</a>", "<a href=\"#team\">团队</a>"],
+  "partners-sponsors": ["<a href=\"#partners\">Partners & sponsors</a>", "<a href=\"#partners\">Partners y sponsors</a>", "<a href=\"#partners\">合作伙伴与赞助商</a>"],
+  "contact": ["<a href=\"#contact\">Contact</a>", "<a href=\"#contact\">Contacto</a>", "<a href=\"#contact\">联系我们</a>"],
+
+  /* ---- HERO (top of the page) ---- */
+  "data-imaging-core-multimodal-state-sync": ["DATA://IMAGING\nCORE//MULTIMODAL\nSTATE: SYNC", "DATA://IMAGEN\nCORE//MULTIMODAL\nESTADO: SYNC", "DATA://影像\nCORE//多模态\n状态: 同步"],
+  "data-genomics-core-model-state-trans": ["DATA://GENOMICS\nCORE//MODEL\nSTATE: TRANS", "DATA://GENÓMICA\nCORE//MODELO\nESTADO: TRANS", "DATA://基因组\nCORE//模型\n状态: 传输"],
+  "a-digital-twin-for-every-child-with-cancer": ["A digital twin for <em>every child</em> with cancer", "Un gemelo digital para <em>cada niño</em> con cáncer", "为<em>每一位</em>癌症患儿打造数字孪生"],
+  "a-virtual-model-updated-with-each-patient-": ["A virtual model, updated with each patient’s data, to test decisions on a computer before making them in the clinic.", "Un modelo virtual que se actualiza con los datos de cada paciente, para ensayar decisiones en el ordenador antes de tomarlas en la clínica.", "一个随每位患者数据不断更新的虚拟模型，让临床决策先在计算机上得到检验。"],
+  "how-it-works": ["How it works", "Cómo funciona", "工作原理"],
+  "partner-with-us": ["Partner with us", "Colabora con el proyecto", "参与合作"],
+
+  /* ---- SECTION: THE CHALLENGE ---- */
+  "274-000": ["274,000", "274.000", "27.4万"],
+  "children-and-adolescents-aged-0-19-are-dia": ["children and adolescents aged 0–19 are diagnosed worldwide each year, approximately.", "niños y adolescentes de 0 a 19 años diagnosticados cada año en el mundo, aproximadamente.", "全球每年约有这么多0至19岁的儿童和青少年被确诊。"],
+  "gt-80": ["&gt;80%", "&gt;80 %", "&gt;80%"],
+  "are-cured-in-high-income-countries": ["are cured in high-income countries.", "se curan en los países de ingresos altos.", "高收入国家的治愈率。"],
+  "20": ["≈20%", "≈20 %", "≈20%"],
+  "is-the-cure-rate-in-many-low-and-middle-in": ["is the cure rate in many low- and middle-income countries.", "es la tasa de curación en muchos países de ingresos bajos y medianos.", "许多中低收入国家的治愈率。"],
+  "60": ["60%", "60 %", "60%"],
+  "minimum-global-survival-is-the-who-goal-fo": ["minimum global survival is the WHO goal for 2030.", "de supervivencia mundial como mínimo es la meta de la OMS para 2030.", "世卫组织设定的2030年全球最低生存率目标。"],
+  "childhood-cancer-is-not-the-same-everywher": ["Childhood cancer is not the same everywhere", "El cáncer infantil no se vive igual en todas partes", "各地儿童癌症患者的处境并不相同"],
+  "every-tumour-and-every-child-responds-diff": ["Every tumour and every child responds differently, and treatment can leave lifelong effects.", "Cada tumor y cada niño responden de forma distinta, y el tratamiento puede dejar secuelas durante toda la vida.", "每个肿瘤、每个孩子的反应都不同，治疗还可能带来伴随终生的影响。"],
+  "source": ["Source", "Fuente", "来源"],
+
+  /* ---- SECTION: THE TWIN (diagram and pop-ups) ---- */
+  "clinical-information": ["Clinical information", "Información clínica", "临床信息"],
+  "demographics-diagnosis-stage-clinical-hist": ["Demographics, diagnosis, stage, clinical history, labs…", "Demografía, diagnóstico, estadio, historia clínica, analíticas…", "人口学特征、诊断、分期、病史、实验室检查……"],
+  "genomic-and-transcriptomic-characteristics": ["Genomic and transcriptomic characteristics", "Características genómicas y transcriptómicas", "基因组与转录组特征"],
+  "mutations-cnas-gene-expression": ["Mutations, CNAs, gene expression…", "Mutaciones, alteraciones del número de copias, expresión génica…", "突变、拷贝数变异、基因表达……"],
+  "alternative-rna-splicing-and-other-molecul": ["Alternative RNA splicing and other molecular features", "Splicing alternativo del ARN y otras características moleculares", "RNA可变剪接及其他分子特征"],
+  "psi-psi-splicing-events": ["PSI, ΔPSI, splicing events…", "PSI, ΔPSI, eventos de splicing…", "PSI、ΔPSI、剪接事件……"],
+  "tumour-microenvironment-information": ["Tumour microenvironment information", "Información del microambiente tumoral", "肿瘤微环境信息"],
+  "immune-infiltration-stromal-cells": ["Immune infiltration, stromal cells…", "Infiltración inmune, células estromales…", "免疫浸润、基质细胞……"],
+  "medical-imaging-and-digital-pathology": ["Medical imaging and digital pathology", "Imagen médica y patología digital", "医学影像与数字病理"],
+  "mri-ct-pet-histology": ["MRI, CT, PET, histology…", "RM, TAC, PET, histología…", "MRI、CT、PET、组织学……"],
+  "histopathological-characteristics": ["Histopathological characteristics", "Características histopatológicas", "组织病理学特征"],
+  "cellularity-necrosis-morphology": ["Cellularity, necrosis, morphology…", "Celularidad, necrosis, morfología…", "细胞密度、坏死、形态学……"],
+  "treatment-information-and-treatment-respon": ["Treatment information and treatment response", "Tratamiento y respuesta al tratamiento", "治疗信息与治疗反应"],
+  "chemotherapy-radiotherapy": ["Chemotherapy, radiotherapy…", "Quimioterapia, radioterapia…", "化疗、放疗……"],
+  "social-and-environmental-determinants-of-h": ["Social and environmental determinants of health", "Determinantes sociales y ambientales de la salud", "健康的社会与环境决定因素"],
+  "socioeconomic-geographic-lifestyle": ["Socioeconomic, geographic, lifestyle…", "Socioeconómicos, geográficos, estilo de vida…", "社会经济、地理、生活方式……"],
+  "relapse-recurrence": ["Relapse (recurrence)", "Recaída (recurrencia)", "复发"],
+  "metastasis-spread": ["Metastasis (spread)", "Metástasis (diseminación)", "转移（扩散）"],
+  "disease-progression": ["Disease progression", "Progresión de la enfermedad", "疾病进展"],
+  "overall-survival-os": ["Overall survival (OS)", "Supervivencia global (SG)", "总生存期（OS）"],
+  "event-free-survival-efs": ["Event-free survival (EFS)", "Supervivencia libre de eventos (SLE)", "无事件生存期（EFS）"],
+  "treatment-response": ["Treatment response", "Respuesta al tratamiento", "治疗反应"],
+  "treatment-toxicity": ["Treatment toxicity", "Toxicidad del tratamiento", "治疗毒性"],
+  "long-term-sequelae": ["Long-term sequelae", "Secuelas a largo plazo", "远期后遗症"],
+  "collect": ["Collect", "Recoger", "收集"],
+  "patient-data-with-the-family-s-consent": ["Patient data, with the family’s consent.", "Datos del paciente, con consentimiento de la familia.", "在家庭知情同意下收集患者数据。"],
+  "model": ["Model", "Modelar", "建模"],
+  "mathematical-models-and-ai-build-the-virtu": ["Mathematical models and AI build the virtual replica.", "Modelos matemáticos e IA construyen la réplica virtual.", "利用数学模型和人工智能构建虚拟副本。"],
+  "simulate": ["Simulate", "Simular", "模拟"],
+  "possible-treatments-and-their-risks-are-co": ["Possible treatments and their risks are compared.", "Se comparan posibles tratamientos y sus riesgos.", "比较可能的治疗方案及其风险。"],
+  "decide-and-update": ["Decide and update", "Decidir y actualizar", "决策与更新"],
+  "the-medical-team-decides-and-the-real-resp": ["The medical team decides, and the real response corrects the model.", "El equipo médico decide y la respuesta real corrige el modelo.", "由医疗团队作出决定，再根据实际反应修正模型。"],
+  "from-eight-information-layers-to-clinical-": ["From eight information layers to clinical predictions", "De ocho capas de información a predicciones clínicas", "从八层信息到临床预测"],
+  "the-patient-specific-twin-integrates-the-d": ["The patient-specific twin integrates the data and is recalibrated as new information arrives.", "El gemelo específico de cada paciente integra los datos y se recalibra a medida que llega nueva información.", "患者专属的数字孪生整合各类数据，并随新信息的到来不断校准。"],
+  "8-information-layers": ["8 information layers", "8 capas de información", "8个信息层"],
+  "patient-specific-digital-twin": ["Patient-specific digital twin", "Gemelo digital específico del paciente", "患者专属数字孪生"],
+  "integrated-longitudinal-interpretable": ["Integrated • Longitudinal • Interpretable", "Integrado • Longitudinal • Interpretable", "整合 • 纵向 • 可解释"],
+  "clinical-outputs-prediction-targets": ["Clinical outputs (prediction targets)", "Resultados clínicos (objetivos de predicción)", "临床输出（预测目标）"],
+  "select-an-outcome-to-see-more": ["Select an outcome to see more", "Pulsa un resultado para ver más", "点击任一结果查看详情"],
+
+  /* ---- SECTION: APPLICATIONS (table) ---- */
+  "multidimensional-diagnosis": ["Multidimensional diagnosis", "Diagnóstico multidimensional", "多维诊断"],
+  "integration-of-multiple-information-layers": ["Integration of multiple information layers", "Integración de múltiples capas de información", "整合多层信息"],
+  "hospitals-diagnostic-facilities": ["Hospitals / Diagnostic facilities", "Hospitales / Centros de diagnóstico", "医院 / 诊断机构"],
+  "very-high": ["Very high", "Muy alto", "非常高"],
+  "personalised-prognostic-stratification": ["Personalised prognostic stratification", "Estratificación pronóstica personalizada", "个体化预后分层"],
+  "individualised-risk-assessment": ["Individualised risk assessment", "Evaluación individualizada del riesgo", "个体化风险评估"],
+  "hospitals": ["Hospitals", "Hospitales", "医院"],
+  "early-relapse-and-metastasis-detection": ["Early relapse and metastasis detection", "Detección precoz de recaídas y metástasis", "复发与转移的早期发现"],
+  "longitudinal-disease-pattern-identificatio": ["Longitudinal disease pattern identification", "Identificación de patrones longitudinales de la enfermedad", "识别疾病的纵向演变模式"],
+  "individualised-therapy-decision-tool": ["Individualised therapy decision tool", "Herramienta de decisión terapéutica individualizada", "个体化治疗决策工具"],
+  "comparison-of-treatment-outcomes-in-simila": ["Comparison of treatment outcomes in similar patients", "Comparación de resultados de tratamiento en pacientes similares", "比较相似患者的治疗结局"],
+  "treatment-toxicity-prediction": ["Treatment toxicity prediction", "Predicción de la toxicidad del tratamiento", "治疗毒性预测"],
+  "individualised-adverse-event-risk-assessme": ["Individualised adverse event risk assessment", "Evaluación individualizada del riesgo de efectos adversos", "个体化不良事件风险评估"],
+  "high": ["High", "Alto", "高"],
+  "longitudinal-disease-monitoring": ["Longitudinal disease monitoring", "Seguimiento longitudinal de la enfermedad", "疾病纵向监测"],
+  "continuous-patient-specific-disease-assess": ["Continuous patient-specific disease assessment", "Evaluación continua y específica de cada paciente", "针对每位患者的持续病情评估"],
+  "counterfactual-treatment-simulation": ["Counterfactual treatment simulation", "Simulación contrafactual de tratamientos", "反事实治疗模拟"],
+  "exploration-of-alternative-therapeutic-sce": ["Exploration of alternative therapeutic scenarios", "Exploración de escenarios terapéuticos alternativos", "探索其他治疗情景"],
+  "hospitals-research": ["Hospitals / Research", "Hospitales / Investigación", "医院 / 科研"],
+  "virtual-patient-simulation": ["Virtual patient simulation", "Simulación de pacientes virtuales", "虚拟患者模拟"],
+  "creation-of-computational-patient-models": ["Creation of computational patient models", "Creación de modelos computacionales de pacientes", "构建患者计算模型"],
+  "research-centres": ["Research centres", "Centros de investigación", "研究中心"],
+  "virtual-case-randomisation": ["Virtual case randomisation", "Aleatorización de casos virtuales", "虚拟病例随机化"],
+  "simulation-of-hypothetical-treatment-alloc": ["Simulation of hypothetical treatment allocation", "Simulación de asignaciones hipotéticas de tratamiento", "模拟假设性的治疗分配"],
+  "biomarker-discovery": ["Biomarker discovery", "Descubrimiento de biomarcadores", "生物标志物发现"],
+  "identification-of-molecular-signatures": ["Identification of molecular signatures", "Identificación de firmas moleculares", "识别分子特征谱"],
+  "research-pharma-biotech": ["Research / Pharma / Biotech", "Investigación / Farma / Biotecnología", "科研 / 制药 / 生物技术"],
+  "therapeutic-target-identification": ["Therapeutic target identification", "Identificación de dianas terapéuticas", "治疗靶点识别"],
+  "identification-of-potential-therapeutic-vu": ["Identification of potential therapeutic vulnerabilities", "Identificación de posibles vulnerabilidades terapéuticas", "识别潜在的治疗薄弱点"],
+  "molecular-mechanism-discovery": ["Molecular mechanism discovery", "Descubrimiento de mecanismos moleculares", "分子机制发现"],
+  "identification-of-mechanisms-underlying-tu": ["Identification of mechanisms underlying tumour behaviour", "Identificación de los mecanismos que explican el comportamiento del tumor", "揭示肿瘤行为背后的机制"],
+  "research-laboratories": ["Research / Laboratories", "Investigación / Laboratorios", "科研 / 实验室"],
+  "clinical-trial-matching": ["Clinical trial matching", "Asignación a ensayos clínicos", "临床试验匹配"],
+  "matching-patients-with-suitable-clinical-t": ["Matching patients with suitable clinical trials", "Emparejar pacientes con ensayos clínicos adecuados", "为患者匹配合适的临床试验"],
+  "hospitals-cro": ["Hospitals / CRO", "Hospitales / CRO", "医院 / CRO"],
+  "application": ["Application", "Aplicación", "应用"],
+  "how": ["How?", "¿Cómo?", "实现方式"],
+  "area-of-service": ["Area of service", "Área de servicio", "服务领域"],
+  "potential": ["Potential", "Potencial", "潜力"],
+  "applications-2": ["Applications", "Aplicaciones", "应用"],
+  "what-the-digital-twin-could-do-how-where-a": ["What the digital twin could do, how, where, and with what potential.", "Qué podría hacer el gemelo digital, cómo, dónde y con qué potencial.", "数字孪生可以做什么、如何实现、用于何处，以及潜力如何。"],
+  "trust-is-part-of-the-design": ["Trust is part of the design", "La confianza es parte del diseño", "信任是设计的一部分"],
+  "working-with-children-s-data-calls-for-mor": ["Working with children’s data calls for more care, not less.", "Trabajar con datos de menores exige más cuidado, no menos.", "处理未成年人的数据，需要加倍谨慎。"],
+
+  /* ---- SECTION: RESEARCH (state of the art and references) ---- */
+  "research-2": ["Research", "Investigación", "研究阶段"],
+  "retrospective-validation": ["Retrospective validation", "Validación retrospectiva", "回顾性验证"],
+  "pilot-trials": ["Pilot trials", "Ensayos piloto", "试点试验"],
+  "routine-clinical-use-not-yet-reached": ["Routine clinical use: not yet reached", "Uso clínico rutinario: aún no alcanzado", "常规临床应用：尚未实现"],
+  "prostate-cancer": ["Prostate cancer", "Cáncer de próstata", "前列腺癌"],
+  "liu-et-al-published-a-digital-prostate-mod": ["Liu et al. published a digital prostate model for diagnosis, staging, prediction of future disease onset, patient-specific treatment efficacy and stratified long-term prognosis.", "Liu et al. publicaron un modelo digital de próstata para el diagnóstico, la estadificación, la predicción de la aparición futura de la enfermedad, la eficacia del tratamiento en cada paciente y el pronóstico estratificado a largo plazo.", "Liu等人发表了一个数字前列腺模型，用于诊断、分期、预测未来发病、评估个体化治疗效果以及进行长期预后分层。"],
+  "neuroblastoma-diagnosis-and-risk": ["Neuroblastoma: diagnosis and risk", "Neuroblastoma: diagnóstico y riesgo", "神经母细胞瘤：诊断与风险"],
+  "zhu-et-al-published-a-model-for-diagnosis-": ["Zhu et al. published a model for diagnosis and risk stratification that works from pathology images and reports.", "Zhu et al. publicaron un modelo de diagnóstico y estratificación del riesgo a partir de imágenes e informes de anatomía patológica.", "Zhu等人发表了一个基于病理图像与病理报告的诊断和风险分层模型。"],
+  "neuroblastoma-metastasis": ["Neuroblastoma: metastasis", "Neuroblastoma: metástasis", "神经母细胞瘤：转移"],
+  "ma-et-al-developed-an-interpretable-model-": ["Ma et al. developed an interpretable model that identifies neuroblastoma metastases from bone marrow cytology.", "Ma et al. desarrollaron un modelo interpretable que identifica metástasis de neuroblastoma mediante citología de médula ósea.", "Ma等人开发了一个可解释模型，利用骨髓细胞学识别神经母细胞瘤转移。"],
+  "where-research-stands": ["Where research stands", "Dónde está la investigación", "研究现状"],
+  "to-date-there-is-no-fully-completed-and-va": ["To date, there is no fully completed and validated oncology digital twin for routine clinical use. The available evidence indicates that the vast majority are in the research phase, retrospective validation or pilot trials.", "Hasta hoy no existe un gemelo digital oncológico completo y validado para el uso clínico rutinario. La evidencia disponible indica que la gran mayoría está en fase de investigación, validación retrospectiva o ensayos piloto.", "迄今为止，尚无任何完整且经过验证、可用于常规临床的肿瘤数字孪生。现有证据表明，绝大多数仍处于研究、回顾性验证或试点试验阶段。"],
+  "however-predictive-models-for-specific-que": ["However, predictive models for specific questions are being developed ever more rapidly, leading the way to the promised digital twin.", "Sin embargo, los modelos predictivos para preguntas concretas se desarrollan cada vez más rápido y abren camino al esperado gemelo digital.", "然而，针对具体问题的预测模型正在加速发展，为人们期待的数字孪生铺平道路。"],
+  "references": ["References", "Referencias", "参考文献"],
+
+  /* ---- SECTION: ETHICS ---- */
+  "consent": ["Consent", "Consentimiento", "知情同意"],
+  "from-families-and-depending-on-age-the-chi": ["From families and, depending on age, the child’s own assent, explained in words they understand.", "De las familias y, según su edad, asentimiento del propio niño, explicado con palabras que entiendan.", "须取得家庭同意，并根据年龄以孩子能理解的语言征得其本人赞同。"],
+  "privacy": ["Privacy", "Privacidad", "隐私保护"],
+  "data-protected-under-the-gdpr-with-limited": ["Data protected under the GDPR, with limited and traceable access.", "Datos protegidos conforme al RGPD, con acceso limitado y trazable.", "数据依据《通用数据保护条例》(GDPR)受到保护，访问受限且可追溯。"],
+  "validation-and-equity": ["Validation and equity", "Validación y equidad", "验证与公平"],
+  "models-tested-against-real-outcomes-and-ch": ["Models tested against real outcomes and checked so they do not perform worse for some groups.", "Modelos contrastados con resultados reales y revisados para que no funcionen peor en ciertos grupos.", "模型须以真实结局加以验证，并确保对任何群体的表现都不逊色。"],
+
+  /* ---- SECTION: THE TEAM (PIs) ---- */
+  "the-team": ["The team", "El equipo", "团队"],
+  "the-principal-investigators-and-the-people": ["The principal investigators and the people who lead the project.", "Los investigadores principales y las personas que lideran el proyecto.", "首席研究员及项目负责人。"],
+
+  /* ---- SECTION: PARTNERS AND SPONSORS (map) ---- */
+  "partners-and-sponsors": ["Partners and sponsors", "Partners y sponsors", "合作伙伴与赞助商"],
+  "hospitals-research-centres-technology-comp": ["Hospitals, research centres, technology companies and organisations that make the project possible. Select a marker to meet them.", "Hospitales, centros de investigación, empresas tecnológicas y entidades que hacen posible el proyecto. Elige un marcador para conocerlos.", "让项目得以实现的医院、研究机构、科技企业和组织。点击标记即可了解详情。"],
+  "do-you-want-your-organisation-to-be-on-thi": ["Do you want your organisation to be on this map?", "¿Quieres que tu organización aparezca en este mapa?", "希望您的机构也出现在这张地图上吗？"],
+  "get-in-touch": ["Get in touch", "Ponte en contacto", "联系我们"],
+
+  /* ---- SECTION: CONTACT ---- */
+  "join-the-project": ["Join the project", "Súmate al proyecto", "加入项目"],
+  "tell-us-who-you-are-and-how-you-would-like": ["Tell us who you are and how you would like to collaborate.", "Cuéntanos quién eres y cómo te gustaría colaborar.", "请告诉我们您是谁，以及希望如何合作。"],
+  "copy-email": ["Copy email", "Copiar correo", "复制邮箱"],
+
+  /* ---- FOOTER ---- */
+  "information-about-a-technology-under-resea": ["Information about a technology under research. It does not replace medical advice.", "Información divulgativa sobre una tecnología en investigación. No sustituye el consejo médico.", "本页内容仅为对在研技术的科普介绍，不能替代医学建议。"],
+};
+
+
+/* =====================================================================
+   3. LANGUAGE ENGINE + DIAGRAM WIRES
+   setLang() writes the chosen language into every element that has a
+   data-i="key" attribute. wire() draws the coloured lines between the
+   8 layers and the twin. No need to edit.
+   ===================================================================== */
 const $=s=>document.querySelectorAll(s),map=document.getElementById('map'),core=document.getElementById('core'),wires=document.getElementById('wires');
 let lang=0;
 function setLang(l){lang=l;window.onLang&&setTimeout(window.onLang);document.documentElement.lang=['en','es','zh-CN'][l];
@@ -193,9 +761,14 @@ $('.in li').forEach(li=>{const p=document.querySelector(`.pl[data-n="${li.datase
 $('.lang button').forEach(b=>b.onclick=()=>setLang(+b.dataset.l));
 let saved=0;try{saved=+localStorage.getItem('lang')||0}catch(e){}
 setLang(saved>=0&&saved<3?saved:0);
-const cp=document.getElementById('copy'),mail=document.getElementById('mail');
+const cp=document.getElementById('copy'),mail=document.getElementById('mail');mail.textContent=SITE.email;
 cp.onclick=()=>{const done=()=>cp.textContent=['Copied','Copiado','已复制'][lang],sel=()=>{getSelection().selectAllChildren(mail);cp.textContent=['Selected','Seleccionado','已选中'][lang]};
  navigator.clipboard?navigator.clipboard.writeText(mail.textContent).then(done,sel):sel()};
+/* =====================================================================
+   4. HERO PARTICLE HEAD  (<canvas id="fx"> at the top of the page)
+   A child profile made of particles that dissolves into data streams.
+   Number of points: see pts.length< and Array( below. No need to edit.
+   ===================================================================== */
 /* particle twin: child head profile dissolving into data streams */
 const c=document.getElementById('fx'),x=c.getContext('2d');
 const P=new Path2D("M200 40C275 40 322 92 319 165Q314 180 320 194Q328 214 346 232Q345 243 318 247Q316 258 322 266Q316 275 312 278Q322 288 316 298Q318 335 278 343Q250 346 232 355Q222 375 230 394Q310 412 336 460L70 460Q88 408 158 388Q168 355 154 328C110 305 74 245 76 175C78 95 125 40 200 40Z");
@@ -228,7 +801,13 @@ function loop(ms){if(vis)draw(ms);requestAnimationFrame(loop)}
 new ResizeObserver(()=>{size();draw(4000)}).observe(c);
 if(!still)requestAnimationFrame(loop);
 
-/* ---- clinical outcome detail ---- */
+
+/* =====================================================================
+   5. OUTCOME POP-UPS (click a "Clinical outputs" button)
+   D holds one entry per outcome:  u = input layers shown,
+   t = [title, description] in [en,es,zh],  c = function that draws the
+   small illustrative chart. The charts are examples, NOT study data.
+   ===================================================================== */
 (()=>{
 const c1='#2596d1',c2='#d9702b',ink='#a7b4cc',grid='#263256';
 const tx=(x,y,s,a='start',col=ink)=>`<text x="${x}" y="${y}" fill="${col}" font-size="13" text-anchor="${a}">${s}</text>`;
@@ -267,7 +846,12 @@ $id('dprev').onclick=()=>step(-1);$id('dnext').onclick=()=>step(1);
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 })();
 
-/* ---- slide-in on scroll + swarm ---- */
+/* =====================================================================
+   6. SCROLL EFFECTS + SWARM OF PARTICLES
+   - Blocks slide in when they enter the screen (IntersectionObserver).
+   - The swarm (<canvas id="swarm">) behind the page changes shape in each
+     section: see function target() and its section ids.
+   ===================================================================== */
 (()=>{
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const S=[...document.querySelectorAll('main section')];const bar=document.getElementById('bar'),cv=document.getElementById('swarm'),g=cv.getContext('2d');
@@ -310,6 +894,290 @@ addEventListener('resize',()=>{size();pick()});size();pick();
 if(!still)requestAnimationFrame(frame);
 })();
 
-</script>
 
-</body></html>
+/* =====================================================================
+   7. PARTNERS MAP + TEAM  (sections id="partners" and id="team")
+   ---------------------------------------------------------------------
+   Reads the data from block 1 (TEAM, PARTNERS, PARTNER_TYPES, HUB) and:
+     - paints the dotted world map on <canvas id="wm"> (land dots follow
+       the mouse, animated lines go from the hub to every partner),
+     - creates one <button class="pin"> per partner on top of the map,
+     - fills the filter chips, the list, the detail card and the team grid,
+     - lets EDITORS add photos (needs the "assets" and "db" abilities,
+       see the notes on PHOTOS). Visitors never see the upload buttons.
+   You normally do not edit this block. Edit block 1 instead.
+   ===================================================================== */
+(() => {
+/* World land as a grid of 2-degree cells ("1" = land). Generated from
+   Natural Earth country shapes. lat0/lat1 = top/bottom latitude shown. */
+const DOTS = {"cols":180,"lat0":84,"lat1":-58,"rows":["000000000000000000000000000000000000000000000000011111111000000000001111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000010111111111110011111111111111111111111110000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000","000000000000000000000000000000000000011000011101111100001111111111111111111111110000000000000000111110000000000000000000000000000000000000111100000000000000000000000000000000000000","000000000000000000000000000000110000000000100111110000111111111111111111111111111000000000000000001000000000000000000000000000000000000000000110000000000000000000000000000000000000","000000000000000000000000000000000011100010101111110000000000011111111111111111110000000000000000000000000000000000000011000000000000011111111111110000000000000111011000000000000000","000000000000000000000000000011101000100010110111101100000000001111111111111111100000000000000000000000000000000000001100000000000011111111111111111111101100000000000000000000000000","100000000001100000000000000010011111110000110011111111000000000011111111111110100000000000000000000000111000000000000100000111011111111111111111111111111110111111111100100000000001","000000001111111111111011111111100111001001011101100011110000000011111111111110000000000000000000000111111111000000000000111011011111111111111111111111111111111111111111111111011111","111000001111111111111111111111111111111111111111100001111100000111111111100000000000000000000000011111111111111010111111111111011111111111111111111111111111111111111111111111111111","001100011111111111111111111111111111111111111101000111111000000011111100000000011110000000000000111110011110101111111111111111111111111111111111111111111111111111111111111111111111","000000001111111111111111111111111111111111111000000000110100000001111000000000000000000000000011111001111111111111111111111111111111111111111111111111111111111111111111111111111111","000000011111110111111111111111111111111111100000000111100000000000111000000000000000000000000111111001111111111111111111111111111111111111111111111111111111111111111111001011110000","000000000111100000000111111111111111111111100000000111100100000000000000000000000000000000000111111000111111111111111111111111111111111111111111111111111111111110000010001000000000","000000000001000000000001111111111111111111111000000011111110000000000000000000000000000110000010110001111111111111111111111111111111111111111111111111111111111000000000111100000000","000000001000000000000000011111111111111111111111100111111111100000000000000000000000001110000010000011111111111111111111111111111111111111111111111111111111110000000000111000000000","000000000000000000000000011111111111111111111111100111111111110000000000000000000000011011001111111111111111111111111111111111111111111111111111111111111111111111000000100000000000","000000000000000000000000001111111111111111111111111111111111110000000000000000000000000011011111111111111111111111111111111111111111111111111111111111111111111101000000000000000000","000000000000000000000000000101111111111111111111111111110100011000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111101000000000000000000","000000000000000000000000000011111111111111111111111111111100000100000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111001000000000000000000","000000000000000000000000000011111111111111111111111111110110000000000000000000000000000001111111011111111001011111001111111111111111111111111111111111111111110000000000000000000000","000000000000000000000000000011111111111111111111111111100000000000000000000000000000011111110001100111110000001111001111111111111111111111111111111111111111100011000000000000000000","000000000000000000000000000011111111111111111111111111000000000000000000000000000000001111000010011011110111111111100111111111111111111111111111111111111110000010000000000000000000","000000000000000000000000000011111111111111111111111100000000000000000000000000000000011111000000001011011111111111100111111111111111111111111111111110000100000010000000000000000000","000000000000000000000000000001111111111111111111111100000000000000000000000000000000000110000111010000001111111111100111111111111111111111111111111111100110001100000000000000000000","000000000000000000000000000000111111111111111111111100000000000000000000000000000000000111111110000000100010111111111111111111111111111111111111111111000100111100000000000000000000","000000000000000000000000000000011111111111111111110000000000000000000000000000000000001111111111000000000000111111111111111111111111111111111111111111000001100000000000000000000000","000000000000000000000000000000001111111111111111100000000000000000000000000000000000011111111111111011110111111111111111111111111111111111111111111111100000000000000000000000000000","000000000000000000000000000000000011111111000000010000000000000000000000000000000000011111111111111111111111111111011111111111111111111111111111111111100000000000000000000000000000","000000000000000000000000000000000101111110000000010000000000000000000000000000000001111111111111111111111110111111100111111111111111111111111111111111000000000000000000000000000000","000000000000000000000000000000000010111110000000000000000000000000000000000000000001111111111111111111111110011111110100000111111111111111111111111111000000000000000000000000000000","000000000000000000000000000000000000011110000000110000000000000000000000000000000011111111111111111111111111011111111111000001111111111111111111111100100000000000000000000000000000","000000000000000000000000000000000000011110000110000100000000000000000000000000000111111111111111111111111111101111111110000001111111110011111111000000000000000000000000000000000000","000000000000000000000000000000000000001111001100000000100000000000000000000000000011111111111111111111111111100111111110000000111111000001111110100000000000000000000000000000000000","000000000000000000000000000000000000000011111100000000000000000000000000000000000011111111111111111111111111100111111000000000011110000001111111000000100000000000000000000000000000","000000000000000000000000000000000000000000001111000000000000000000000000000000000111111111111111111111111111110111100000000000011100000000011111000000100000000000000000000000000000","000000000000000000000000000000000000000000000011000000000000000000000000000000000011111111111111111111111111111010000000000000011100000000011111100000100000000000000000000000000000","000000000000000000000000000000000000000000000001000011110000000000000000000000000011111111111111111111111111111100110000000000001100000000010011000000001000000000000000000000000000","000000000000000000000000000000000000000000000000101011111111000000000000000000000001111111111111111111111111111111100000000000001010000000010010000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000111111111100000000000000000000000111111111111111111111111111111100000000000000010000000000000000000001000000000000000000000000000","000000000000000000000000000000000000000000000000000111111111111100000000000000000000011010000111111111111111111111000000000000000000000000101100000110000000000000000000000000000000","000000000000000000000000000000000000000000000000000111111111111110000000000000000000000000000001111111111111111110000000000000000000000000010100001110000000000000000000000000000000","000000000000000000000000000000000000000000000000001111111111111110000000000000000000000000000001111111111111111100000000000000000000000000011000011110100000000000000000000000000000","000000000000000000000000000000000000000000000000001111111111111111100000000000000000000000000011111111111111111000000000000000000000000000001100011110000001100000000000000000000000","000000000000000000000000000000000000000000000000001111111111111111111100000000000000000000000001111111111111110000000000000000000000000000000110011101100010101110000000000000000000","000000000000000000000000000000000000000000000000011111111111111111111111000000000000000000000000111111111111110000000000000000000000000000000010000000010000000111100000000000000000","000000000000000000000000000000000000000000000000001111111111111111111111100000000000000000000000111111111111110000000000000000000000000000000001110000000000000111110000100000000000","000000000000000000000000000000000000000000000000000111111111111111111111000000000000000000000000111111111111110000000000000000000000000000000000000010001000000011010000001000000000","000000000000000000000000000000000000000000000000000111111111111111111110000000000000000000000000011111111111110000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000011111111111111111110000000000000000000000000111111111111110000100000000000000000000000000000000000000001110001000000000000000000","000000000000000000000000000000000000000000000000000011111111111111111110000000000000000000000000111111111111110000100000000000000000000000000000000000001111110001100000000001000000","000000000000000000000000000000000000000000000000000000111111111111111100000000000000000000000000111111111111100011100000000000000000000000000000000000011111111001100000000000000000","000000000000000000000000000000000000000000000000000000011111111111111100000000000000000000000000111111111111000011100000000000000000000000000000000000011111111111100000000000000000","000000000000000000000000000000000000000000000000000000011111111111111100000000000000000000000000011111111111000011000000000000000000000000000000000011111111111111111000000010000000","000000000000000000000000000000000000000000000000000000011111111111110000000000000000000000000000011111111111000011000000000000000000000000000000000111111111111111111000000000000000","000000000000000000000000000000000000000000000000000000011111111111000000000000000000000000000000011111111110000010000000000000000000000000000000000111111111111111111100000000000000","000000000000000000000000000000000000000000000000000000011111111111000000000000000000000000000000001111111100000000000000000000000000000000000000000111111111111111111110000000000000","000000000000000000000000000000000000000000000000000000111111111110000000000000000000000000000000001111111100000000000000000000000000000000000000000111111111111111111110000000000000","000000000000000000000000000000000000000000000000000000111111111110000000000000000000000000000000000111111000000000000000000000000000000000000000000011111111111111111110000000000000","000000000000000000000000000000000000000000000000000000111111111100000000000000000000000000000000000111110000000000000000000000000000000000000000000011110000011111111100000000000000","000000000000000000000000000000000000000000000000000000111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000111111000000000001000","000000000000000000000000000000000000000000000000000001111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111000000000000100","000000000000000000000000000000000000000000000000000001111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110","000000000000000000000000000000000000000000000000000001111010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000000001100","000000000000000000000000000000000000000000000000000000111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000011000","000000000000000000000000000000000000000000000000000001111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000","000000000000000000000000000000000000000000000000000001111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000011110000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000011100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"]};
+
+/* Text of the buttons and messages that this block creates. [en, es, zh] */
+const U = {
+  all:      ["All", "Todos", "全部"],
+  orgs:     ["organisations", "organizaciones", "家机构"],
+  countries:["countries", "países", "个国家"],
+  hub:      ["Coordination", "Coordinación", "协调中心"],
+  filter:   ["Filter by type", "Filtrar por tipo", "按类型筛选"],
+  pick:     ["Select a marker or a name to see who they are.", "Elige un marcador o un nombre para ver quién es.", "请选择地图标记或名称查看详情。"],
+  example:  ["Example entry: replace it with real data", "Entrada de ejemplo: sustitúyela por datos reales", "示例条目：请替换为真实数据"],
+  visit:    ["Visit website", "Visitar web", "访问网站"],
+  add:      ["Add photo", "Añadir foto", "添加照片"],
+  change:   ["Change photo", "Cambiar foto", "更换照片"],
+  remove:   ["Remove photo", "Quitar foto", "删除照片"],
+  saving:   ["Saving photo…", "Guardando foto…", "正在保存照片……"],
+  saved:    ["Photo saved", "Foto guardada", "照片已保存"],
+  removed:  ["Photo removed", "Foto eliminada", "照片已删除"],
+  failed:   ["Could not save the photo", "No se pudo guardar la foto", "无法保存照片"],
+  editor:   ["Editor mode: use the “Add photo” buttons to upload pictures.", "Modo editor: usa los botones «Añadir foto» para subir imágenes.", "编辑模式：使用“添加照片”按钮上传图片。"]
+};
+
+const LANGS = ["en", "es", "zh"];
+const li = () => ({ es: 1, "zh-CN": 2 })[document.documentElement.lang] || 0;
+const tr = o => (o ? o[LANGS[li()]] || o.en || "" : "");
+const u = k => U[k][li()];
+const $ = s => document.querySelector(s);
+const SHAPES = Object.keys(PARTNER_TYPES);
+
+/* Small helper that builds an element. Text always goes through
+   textContent, so nothing typed in the data can inject HTML. */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  kids.flat().forEach(c => c != null && e.append(c));
+  return e;
+}
+const safeUrl = s => (/^https:\/\//.test(s || "") ? s : "");
+
+/* ---------- PHOTOS ----------------------------------------------------
+   PH     = photos uploaded from the page: { entryKey: assetId } (from db)
+   PHURL  = address of a photo just uploaded in this visit
+   Order of preference for an entry's picture:
+     1) uploaded photo   2) "photo" field in the code   3) initials.     */
+let PH = {};
+const PHURL = {};
+let db = null, assets = null, editor = false;
+const srcFor = (key, fixed) => PHURL[key] || (PH[key] ? "/_blob/" + PH[key] : fixed || "");
+const initials = n => n.replace(/\(.*?\)/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
+
+let toastTimer = 0;
+function toast(msg) {
+  const t = $("#ptoast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 3500);
+}
+
+/* Reduce the chosen picture to max 1000 px (JPEG) before uploading. */
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, 1000 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((ok, no) => c.toBlob(b => (b ? ok(b) : no(new Error("encode"))), "image/jpeg", 0.86));
+}
+
+/* Upload -> store the asset id in db document photos/<key>. */
+async function setPhoto(key, file) {
+  if (!file || !assets || !db) return;
+  toast(u("saving"));
+  try {
+    const up = await assets.upload(await shrink(file), { type: "image/jpeg" });
+    const old = PH[key];
+    await db.doc("photos/" + key).set({ assetId: up.id, updated: Date.now() });
+    PH[key] = up.id; PHURL[key] = up.url;
+    if (old && old !== up.id) assets.delete(old).catch(() => {});
+    toast(u("saved")); renderAll();
+  } catch (e) { toast(u("failed") + (e && e.message ? ": " + e.message : "")); }
+}
+async function dropPhoto(key) {
+  if (!db || !PH[key]) return;
+  try {
+    const id = PH[key];
+    await db.doc("photos/" + key).delete();
+    delete PH[key]; delete PHURL[key];
+    if (assets) assets.delete(id).catch(() => {});
+    toast(u("removed")); renderAll();
+  } catch (e) { toast(u("failed")); }
+}
+function pick(key) {
+  const i = h("input", { type: "file", accept: "image/*" });
+  i.onchange = () => setPhoto(key, i.files[0]);
+  i.click();
+}
+
+/* The picture area used by team cards and partner cards. */
+function photoBox(key, fixed, name, color) {
+  const src = srcFor(key, fixed);
+  const box = h("div", { class: "pphoto" + (editor ? " edit" : ""), style: "--c:" + color });
+  if (src) box.append(h("img", { src, alt: name, loading: "lazy" }));
+  else box.append(h("span", { class: "pph", text: initials(name), "aria-hidden": "true" }));
+  if (editor) {
+    const row = h("div", { class: "pedit" },
+      h("button", { type: "button", class: "btn", text: src ? u("change") : u("add"), onclick: () => pick(key) }));
+    if (PH[key]) row.append(h("button", { type: "button", class: "btn", text: u("remove"), onclick: () => dropPhoto(key) }));
+    box.append(row);
+  }
+  return box;
+}
+
+/* ---------- MAP -------------------------------------------------------- */
+const stage = $("#pstage"), cv = $("#wm"), g = cv.getContext("2d"), pinsEl = $("#ppins");
+const xy = (lat, lon) => [(lon + 180) / 360, (DOTS.lat0 - lat) / (DOTS.lat0 - DOTS.lat1)];
+const cells = [];
+DOTS.rows.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === "1") cells.push([(c + 0.5) / DOTS.cols, (r + 0.5) / DOTS.rows.length]); });
+
+let W = 0, H = 0, filter = "all", sel = PARTNERS[0].key, mx = -999, my = -999, vis = false;
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const shown = p => filter === "all" || p.type === filter;
+
+function size() {
+  const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  req();
+}
+const pt = (p, t) => { const [x0, y0] = xy(HUB.lat, HUB.lon), [x1, y1] = xy(p.lat, p.lon);
+  const ax = x0 * W, ay = y0 * H, bx = x1 * W, by = y1 * H, lift = Math.min(Math.hypot(bx - ax, by - ay) * 0.32, H * 0.45);
+  const cx = (ax + bx) / 2, cy = Math.min(ay, by) - lift, s = 1 - t;
+  return [s * s * ax + 2 * s * t * cx + t * t * bx, s * s * ay + 2 * s * t * cy + t * t * by, cx, cy, ax, ay, bx, by]; };
+
+function draw(ms) {
+  const t = ms / 1000, r0 = Math.max(0.9, W / DOTS.cols * 0.3);
+  g.clearRect(0, 0, W, H);
+  /* land: base dots, dots near the pointer, and a slow light wave */
+  const wave = ((t * 0.07) % 1.3 - 0.15) * W, near = [], lit = [];
+  g.fillStyle = "rgba(128,166,235,.30)"; g.beginPath();
+  for (const [fx, fy] of cells) {
+    const x = fx * W, y = fy * H, dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
+    if (d2 < 12100) near.push([x, y, 1 - Math.sqrt(d2) / 110, 0.35, 0.6, 1.5]);
+    else if (Math.abs(x - wave) < 60) lit.push([x, y, 1 - Math.abs(x - wave) / 60, 0.1, 0.35, 0.6]);
+    else { g.moveTo(x + r0, y); g.arc(x, y, r0, 0, 6.283); }
+  }
+  g.fill();
+  for (const [x, y, k, a0, a1, s] of lit.concat(near)) { g.fillStyle = `rgba(150,220,255,${a0 + k * a1 + 0.3})`; g.beginPath(); g.arc(x, y, r0 * (1 + k * s), 0, 6.283); g.fill(); }
+  /* arcs from the hub to every visible partner, with a travelling light */
+  PARTNERS.forEach((p, i) => {
+    if (!shown(p)) return;
+    const col = PARTNER_TYPES[p.type].color, on = p.key === sel, a = pt(p, 0.5);
+    g.strokeStyle = col; g.globalAlpha = on ? 0.95 : 0.32; g.lineWidth = on ? 2 : 1;
+    g.setLineDash(p.type === "sponsor" ? [5, 5] : []);
+    g.beginPath(); g.moveTo(a[4], a[5]); g.quadraticCurveTo(a[2], a[3], a[6], a[7]); g.stroke();
+    g.setLineDash([]); g.globalAlpha = 1;
+    if (!still) {
+      const q = pt(p, (t * 0.13 + i * 0.173) % 1);
+      g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 10;
+      g.beginPath(); g.arc(q[0], q[1], on ? 3 : 2.2, 0, 6.283); g.fill(); g.shadowBlur = 0;
+    }
+  });
+}
+let raf = 0;
+function req() { if (still && !raf) raf = requestAnimationFrame(ms => { raf = 0; draw(2000); }); }
+function loop(ms) { if (vis && !document.hidden) draw(ms); requestAnimationFrame(loop); }
+
+stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+stage.addEventListener("pointerleave", () => { mx = my = -999; });
+new IntersectionObserver(e => { vis = e[0].isIntersecting; req(); }).observe(stage);
+new ResizeObserver(size).observe(stage);
+/* On narrow screens the map scrolls sideways: start centred on the hub. */
+{ const sc = $(".pscroll"); requestAnimationFrame(() => { sc.scrollLeft = Math.max(0, xy(HUB.lat, HUB.lon)[0] * sc.scrollWidth - sc.clientWidth / 2); }); }
+
+/* ---------- PINS ------------------------------------------------------- */
+const hubXY = xy(HUB.lat, HUB.lon);
+const hubEl = h("div", { class: "hub", style: `left:${hubXY[0] * 100}%;top:${hubXY[1] * 100}%` }, h("i"), h("span", { class: "tip" }));
+pinsEl.append(hubEl);
+PARTNERS.forEach(p => {
+  const [fx, fy] = xy(p.lat, p.lon);
+  const b = h("button", { type: "button", class: "pin " + p.type + (fx > 0.8 ? " er" : fx < 0.12 ? " el" : ""),
+    "data-k": p.key, style: `left:${fx * 100}%;top:${fy * 100}%;--c:${PARTNER_TYPES[p.type].color}`,
+    onclick: () => choose(p.key, true) }, h("i"), h("span", { class: "tip" }));
+  pinsEl.append(b);
+});
+
+/* ---------- RENDER ----------------------------------------------------- */
+function renderFilters() {
+  const box = $("#pfilters"); box.replaceChildren();
+  box.setAttribute("aria-label", u("filter"));
+  const mk = (id, label, n, color) => h("button", { type: "button", class: "chip", "aria-pressed": String(filter === id),
+    style: "--c:" + color, onclick: () => { filter = id; if (!shown(PARTNERS.find(p => p.key === sel) || {})) sel = (PARTNERS.find(shown) || {}).key; renderAll(); } },
+    h("span", { class: "shape " + (id === "all" ? "all" : id) }), label, h("b", { text: String(n) }));
+  box.append(mk("all", u("all"), PARTNERS.length, "#5fd0ff"));
+  SHAPES.forEach(k => { const n = PARTNERS.filter(p => p.type === k).length; if (n) box.append(mk(k, tr(PARTNER_TYPES[k].label), n, PARTNER_TYPES[k].color)); });
+  const countries = new Set(PARTNERS.map(p => p.country)).size;
+  $("#pstats").textContent = `${PARTNERS.length} ${u("orgs")} · ${countries} ${u("countries")}`;
+}
+function renderPins() {
+  hubEl.querySelector(".tip").textContent = HUB.name;
+  pinsEl.querySelectorAll(".pin").forEach(b => {
+    const p = PARTNERS.find(x => x.key === b.dataset.k);
+    b.classList.toggle("sel", p.key === sel); b.classList.toggle("off", !shown(p));
+    b.querySelector(".tip").textContent = p.name;
+    b.setAttribute("aria-label", `${p.name}, ${p.city}`); b.tabIndex = shown(p) ? 0 : -1;
+  });
+}
+function renderList() {
+  const ul = $("#plist"); ul.replaceChildren();
+  PARTNERS.filter(shown).forEach(p => {
+    const c = PARTNER_TYPES[p.type].color;
+    ul.append(h("li", {}, h("button", { type: "button", class: "pitem", style: "--c:" + c, "aria-current": String(p.key === sel), onclick: () => choose(p.key, false) },
+      h("span", { class: "shape " + p.type }), h("span", {}, h("b", { text: p.name }), h("small", { text: `${p.city} · ${tr(PARTNER_TYPES[p.type].label)}` })))));
+  });
+}
+function renderCard() {
+  const card = $("#pcard"), p = PARTNERS.find(x => x.key === sel); card.replaceChildren();
+  if (!p) { card.append(h("p", { class: "pmut", text: u("pick") })); return; }
+  const t = PARTNER_TYPES[p.type];
+  card.style.setProperty("--c", t.color);
+  card.append(photoBox(p.key, p.photo, p.name, t.color),
+    h("div", { class: "pchip" }, h("span", { class: "shape " + p.type }), tr(t.label) + (p.tier ? " · " + p.tier : "")),
+    h("h3", { text: p.name }), h("p", { class: "pmut", text: `${p.city}, ${p.country}` }), h("p", { text: tr(p.blurb) }));
+  if (safeUrl(p.url)) card.append(h("a", { href: p.url, target: "_blank", rel: "noopener", text: u("visit") + " →" }));
+  if (p.example) card.append(h("p", { class: "pex", text: u("example") }));
+}
+function renderTeam() {
+  const grid = $("#tgrid"); grid.replaceChildren();
+  TEAM.forEach(m => {
+    const card = h("article", { class: "tcard" }, photoBox(m.key, m.photo, m.name, "#5fd0ff"),
+      h("h3", { text: m.name }), h("p", { class: "trole", text: tr(m.role) }), h("p", { class: "pmut", text: m.org }));
+    if (safeUrl(m.url)) card.append(h("a", { href: m.url, target: "_blank", rel: "noopener", text: u("visit") + " →" }));
+    grid.append(card);
+  });
+}
+function renderAll() {
+  renderFilters(); renderPins(); renderList(); renderCard(); renderTeam();
+  document.querySelectorAll(".ehint").forEach(e => { e.hidden = !editor; e.textContent = u("editor"); });
+  req();
+}
+function choose(key, fromMap) {
+  sel = key; renderPins(); renderList(); renderCard(); req();
+  if (fromMap && matchMedia("(max-width:860px)").matches) $("#pcard").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+/* Language switch (called by the language engine, block 3). */
+window.onLang = renderAll;
+renderAll();
+if (!still) requestAnimationFrame(loop);
+
+/* ---------- ABILITIES (photos) ------------------------------------------
+   Only inside the published page. "db" gives everyone the saved photos;
+   "assets" (editors only) allows uploading new ones.                      */
+(async () => {
+  try {
+    if (!window.claude || !claude.use) return;
+    db = await claude.use("db");
+    if (db) db.collection("photos").onSnapshot(snap => {
+      const next = {};
+      snap.docs.forEach(d => { const x = d.data(); if (x && /^[0-9a-f]{32}$/.test(x.assetId || "")) next[d.id] = x.assetId; });
+      PH = next; renderAll();
+    }, () => {});
+    assets = await claude.use("assets");
+    editor = !!(db && assets); renderAll();
+  } catch (e) { /* no abilities in this view: static page only */ }
+})();
+})();
+
+</script>
